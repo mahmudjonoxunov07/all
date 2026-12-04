@@ -24,7 +24,7 @@ function App() {
 
         {/* Add 2 more cards for classmates (use their real names): */}
         <StudentProfileCard
-          name="Seo-yeon Park"
+          name="Aziz Asad"
           studentId="202531104"
           major="Computer Engineering"
           year={2}

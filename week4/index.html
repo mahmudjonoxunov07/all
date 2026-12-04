@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 4 JavaScript event lab: dark mode toggle, to-do list, and live search filter.">
+  <meta name="theme-color" content="#0c2b25">
+  <title>Week 4 — JavaScript Event Lab | Web Programming</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="lab-page">
+  <a class="skip-link" href="#lab-main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html"><span class="wordmark-mark">WP</span><span>Course workbook</span></a>
+    <a class="back-link" href="../index.html">All weeks</a>
+  </header>
+
+  <main class="lab" id="lab-main">
+    <section class="lab-hero" aria-labelledby="lab-title">
+      <p class="eyebrow">K0126002 · WEEK 04.02 · JAVASCRIPT</p>
+      <h1 id="lab-title">Event lab</h1>
+      <p class="lab-lede">
+        Three small interfaces, each driven by a different event pattern:
+        a persisted class toggle, a list built from state, and a filter that
+        runs on every keystroke.
+      </p>
+      <ul class="lab-meta" aria-label="Exercise list">
+        <li><span>01</span> Dark mode toggle</li>
+        <li><span>02</span> To-do list</li>
+        <li><span>03</span> Live search</li>
+      </ul>
+    </section>
+
+    <div class="lab-grid">
+      <!-- 01 · Dark mode toggle card -->
+      <article class="lab-card" aria-labelledby="theme-title">
+        <div class="lab-card-head">
+          <span class="lab-number" aria-hidden="true">01</span>
+          <div>
+            <h2 id="theme-title">Dark mode toggle card</h2>
+            <p>classList.toggle + localStorage</p>
+          </div>
+        </div>
+
+        <div class="theme-preview" id="theme-preview" data-theme="light">
+          <div class="theme-topline">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span>PROFILE / 202537229</span>
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label="Switch this card to dark mode"
+            >
+              <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+              <span id="theme-toggle-label">Dark</span>
+            </button>
+          </div>
+
+          <div class="theme-body">
+            <div class="theme-avatar" aria-hidden="true">MO</div>
+            <div>
+              <h3>Mahmudjon Okhunov</h3>
+              <p class="theme-role">Computer Engineering · Gachon University</p>
+              <p class="theme-note">
+                The button flips the <code>data-theme</code> attribute and stores the choice,
+                so the card remembers your setting after a reload.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · To-do list -->
+      <article class="lab-card" aria-labelledby="todo-title">
+        <div class="lab-card-head">
+          <span class="lab-number" aria-hidden="true">02</span>
+          <div>
+            <h2 id="todo-title">To-do list</h2>
+            <p>submit events · createElement · array state</p>
+          </div>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <label class="sr-only" for="todo-input">New task</label>
+          <input
+            id="todo-input"
+            name="task"
+            type="text"
+            placeholder="Add a task and press Enter"
+            autocomplete="off"
+            maxlength="80"
+          >
+          <button type="submit">Add</button>
+        </form>
+
+        <p class="todo-count" id="todo-count" aria-live="polite">0 tasks · 0 done</p>
+
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="todo-empty" id="todo-empty">Nothing on the list yet.</p>
+
+        <template id="todo-template">
+          <li class="todo-item">
+            <label class="todo-label">
+              <input class="todo-check" type="checkbox">
+              <span class="todo-text"></span>
+            </label>
+            <button class="todo-remove" type="button" aria-label="Remove task">×</button>
+          </li>
+        </template>
+      </article>
+
+      <!-- 03 · Live search -->
+      <article class="lab-card" aria-labelledby="search-title">
+        <div class="lab-card-head">
+          <span class="lab-number" aria-hidden="true">03</span>
+          <div>
+            <h2 id="search-title">Live search filter</h2>
+            <p>input events · debounce-free filter · empty state</p>
+          </div>
+        </div>
+
+        <label class="search-label" for="search-input">Search the course list</label>
+        <input
+          class="search-input"
+          id="search-input"
+          type="search"
+          placeholder="Try “css”, “react”, or “api”"
+          autocomplete="off"
+        >
+
+        <p class="search-count" id="search-count" aria-live="polite">10 topics</p>
+        <ul class="search-list" id="search-list"></ul>
+        <p class="search-empty" id="search-empty" hidden>
+          No topic matches that search. Try a shorter word.
+        </p>
+      </article>
+    </div>
+
+    <nav class="lab-next" aria-label="Next steps">
+      <a href="../week5/index.html">
+        <span>WEEK 05.01 · NEXT</span>
+        <strong>Click Counter <span aria-hidden="true">→</span></strong>
+      </a>
+      <a href="https://muxiddin19.github.io/web_pro/week4/ex1.html" target="_blank" rel="noreferrer">
+        <span>SOURCE TASK</span>
+        <strong>Professor's exercise set <span aria-hidden="true">↗</span></strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>WEB PROGRAMMING · GACHON UNIVERSITY</span>
+    <a href="../index.html">Back to course materials</a>
+  </footer>
+</body>
+</html>

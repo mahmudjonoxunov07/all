@@ -101,7 +101,7 @@ body { background: #101222; }
   color: #fff;
   background: #22243a;
 }
-.cart-summary { border-color: #292b40; }
+.cart-summary { border-color: #292b40; background: #191b30; }
 .summary-line { color: #fff; }
 .summary-line strong { color: #ff927f; }
 .checkout-button {

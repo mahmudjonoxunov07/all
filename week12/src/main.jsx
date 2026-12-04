@@ -3,48 +3,55 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 import './storefront-design.css';
 
+import canvasTote from './assets/products/canvas-tote.jpg';
+import studioHeadphones from './assets/products/studio-headphones.jpg';
+import ceramicMug from './assets/products/ceramic-mug.jpg';
+import minimalWatch from './assets/products/minimal-watch.jpg';
+import deskLamp from './assets/products/desk-lamp.jpg';
+import everydaySneakers from './assets/products/everyday-sneakers.jpg';
+
 const products = [
   {
     id: 1,
     name: 'Canvas Tote',
     price: 24,
     category: 'Accessories',
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85',
+    image: canvasTote,
   },
   {
     id: 2,
     name: 'Studio Headphones',
     price: 89,
     category: 'Audio',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85',
+    image: studioHeadphones,
   },
   {
     id: 3,
     name: 'Ceramic Mug',
     price: 18,
     category: 'Home',
-    image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=85',
+    image: ceramicMug,
   },
   {
     id: 4,
     name: 'Minimal Watch',
     price: 126,
     category: 'Wearables',
-    image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85',
+    image: minimalWatch,
   },
   {
     id: 5,
     name: 'Desk Lamp',
     price: 54,
     category: 'Workspace',
-    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85',
+    image: deskLamp,
   },
   {
     id: 6,
     name: 'Everyday Sneakers',
     price: 68,
     category: 'Footwear',
-    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',
+    image: everydaySneakers,
   },
 ];
 

@@ -1,16 +1,18 @@
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 import { profile } from '../data/portfolio.js';
 
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About', end: false },
   { to: '/projects', label: 'Projects', end: false },
+  { to: '/courses', label: 'Courses', end: false },
+  { to: '/lab', label: 'Router lab', end: false },
 ];
 
 function NavBar() {
   return (
     <header className="site-header">
-      <NavLink className="wordmark" to="/" aria-label="Mahmudjon Okhunov — home">
+      <NavLink className="wordmark" to="/">
         <span className="wordmark-mark" aria-hidden="true">MO</span>
         <span className="wordmark-text">
           Mahmudjon Okhunov
@@ -31,10 +33,10 @@ function NavBar() {
         ))}
       </nav>
 
-      <a className="header-contact" href="mailto:mahmudjon@example.com">
+      <NavLink className="header-contact" to="/contact">
         Contact
-        <span aria-hidden="true">↗</span>
-      </a>
+        <span aria-hidden="true">в†—</span>
+      </NavLink>
     </header>
   );
 }

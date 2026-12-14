@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 12 — React state and effects: useState exercises, useEffect exercises with live APIs, and the weather dashboard homework.">
+  <title>Week 12 · React State &amp; Effects | Mahmudjon Okhunov</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="week-container.css">
+</head>
+<body class="container-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><span class="wordmark-mark">WP</span><span>Course workbook</span></a>
+    <a class="back-link" href="portfolio.html">Mahmudjon’s portfolio <span aria-hidden="true">↗</span></a>
+    <span class="course-id">K0126002 <i></i> Gachon University</span>
+  </header>
+
+  <main class="container-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Coursework</a></li>
+        <li><span aria-current="page">Week 12</span></li>
+      </ol>
+    </nav>
+
+    <header class="week-head">
+      <p class="eyebrow">WEEK 12 · MONDAY &amp; FRIDAY</p>
+      <h1>React State &amp; Effects</h1>
+      <p class="lead">
+        Making components remember things with <code>useState</code>, then reaching outside
+        React with <code>useEffect</code> for timers, the document title, and live data from
+        public APIs. The week closes with a weather dashboard built on Open-Meteo.
+      </p>
+      <ul class="week-meta" aria-label="Week summary">
+        <li class="tag accent">10 tasks · 2 demos</li>
+        <li class="tag">useState</li>
+        <li class="tag">useEffect</li>
+        <li class="tag">Fetch API</li>
+        <li class="tag">AbortController</li>
+      </ul>
+    </header>
+
+    <section class="parts-section" aria-labelledby="parts-title">
+      <div class="parts-head">
+        <h2 id="parts-title">Parts</h2>
+        <p>This week is split into 2 parts</p>
+      </div>
+      <div class="parts-grid">
+        <a class="part" href="week12/dist/index.html">
+          <span class="part-kicker">Week 12 · Part 1</span>
+          <strong>React State (useState)</strong>
+          <span class="part-desc">
+            Toggle visibility, add and remove tasks, a scoreboard with lifted state, a
+            counter that keeps its own history, and the interactive shopping cart homework.
+          </span>
+          <span class="part-tags">
+            <span class="tag">Toggle</span>
+            <span class="tag">Task list</span>
+            <span class="tag">Scoreboard</span>
+            <span class="tag">Cart</span>
+          </span>
+          <span class="part-foot"><span>4 exercises · 1 challenge · 1 homework</span><span class="part-open">Open →</span></span>
+        </a>
+
+        <a class="part" href="week12/dist/week12_2.html">
+          <span class="part-kicker">Week 12 · Part 2</span>
+          <strong>React Effects (useEffect)</strong>
+          <span class="part-desc">
+            Title sync, a fetch on mount, a stopwatch with cleanup, GitHub lookups with
+            abort handling, and the live weather dashboard that geocodes any city.
+          </span>
+          <span class="part-tags">
+            <span class="tag">Title sync</span>
+            <span class="tag">Stopwatch</span>
+            <span class="tag">GitHub API</span>
+            <span class="tag">Weather</span>
+          </span>
+          <span class="part-foot"><span>4 exercises · 1 challenge · 1 homework</span><span class="part-open">Open →</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parts-section" aria-labelledby="tasks-title">
+      <div class="parts-head">
+        <h2 id="tasks-title">What is inside</h2>
+        <p>Every lecture task, numbered the way the slides number them</p>
+      </div>
+      <ul class="checklist">
+        <li><span>E1</span><span><a href="week12/dist/index.html#exercises">Toggle visibility</a><small>Boolean state switches a paragraph on and off.</small></span></li>
+        <li><span>E2</span><span><a href="week12/dist/index.html#exercises">Add and remove tasks</a><small>An array in state, spread to add, filter to remove.</small></span></li>
+        <li><span>E3</span><span><a href="week12/dist/index.html#exercises">Lift state up</a><small>The scoreboard parent owns both player scores.</small></span></li>
+        <li><span>C1</span><span><a href="week12/dist/index.html#exercises">Counter with history</a><small>Last five values plus undo, in one state object.</small></span></li>
+        <li><span>HW</span><span><a href="week12/dist/index.html#homework">Shopping cart</a><small>Six products, per-item quantity, calculated total.</small></span></li>
+        <li><span>E1</span><span><a href="week12/dist/week12_2.html#exercises">Sync the document title</a><small>Cleanup restores the previous title.</small></span></li>
+        <li><span>E2</span><span><a href="week12/dist/week12_2.html#exercises">Fetch a user on mount</a><small>Loading, error, and abort states.</small></span></li>
+        <li><span>E3</span><span><a href="week12/dist/week12_2.html#exercises">Stopwatch with cleanup</a><small>setInterval created and cleared inside the effect.</small></span></li>
+        <li><span>C1</span><span><a href="week12/dist/week12_2.html#exercises">GitHub user lookup</a><small>AbortController, loading, and a 404 message.</small></span></li>
+        <li><span>HW</span><span><a href="week12/dist/week12_2.html#weather">Weather dashboard</a><small>City geocoding, current temperature, wind, conditions.</small></span></li>
+        <li><span>+</span><span><a href="week12/dist/week12_2.html#samples">Sampler demos</a><small>Dependency arrays, derived values, storage sync.</small></span></li>
+        <li><span>+</span><span><a href="week12/dist/index.html">Interactive cart</a><small>Open the storefront homework on its own.</small></span></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Weeks">
+      <a href="week11/index.html"><span>Previous</span><strong>← Week 11 · React</strong></a>
+      <a class="next" href="week13container.html"><span>Next</span><strong>Week 13 · React Forms →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>MAHMUDJON OKHUNOV · 202537229 · K0126002</span>
+    <a href="index.html">All weeks</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* Week container pages — Week 12 / Week 13 hubs.
+   Same visual language as the course workbook (green ink, coral marker, serif heads). */
+
+.container-page { background-color: var(--paper); background-image: linear-gradient(rgba(8,126,104,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(8,126,104,.035) 1px, transparent 1px); background-size: 34px 34px; }
+.container-main { width: min(980px, 86vw); margin: 0 auto 84px; }
+
+.crumbs { padding-top: 30px; color: var(--muted); font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--coral); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--green); }
+.crumbs [aria-current="page"] { color: var(--ink); }
+
+.week-head { padding: 22px 0 30px; border-bottom: 1px solid var(--line); }
+.week-head h1 { margin: 14px 0 10px; font: 600 clamp(34px, 6vw, 54px)/1.08 var(--serif); letter-spacing: -.01em; }
+.week-head .lead { max-width: 68ch; margin: 0; color: var(--muted); font-size: 14px; }
+.week-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.tag { display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; }
+.tag.accent { border-color: var(--green); background: var(--green); color: #fff; }
+
+.parts-section { margin-top: 40px; }
+.parts-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.parts-head h2 { margin: 0; font: 600 26px var(--serif); }
+.parts-head p { margin: 0; color: var(--muted); font-size: 12px; }
+
+.parts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.parts-grid .feature-part { grid-column: 1 / -1; }
+
+.part { display: flex; flex-direction: column; gap: 9px; padding: 22px; border: 1px solid var(--line); background: rgba(255,255,255,.82); text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.part:hover { transform: translateY(-3px); border-color: var(--green); background: #fff; }
+.part-kicker { color: var(--green); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.part strong { font: 600 21px/1.2 var(--serif); }
+.part-desc { margin: 0; color: var(--muted); font-size: 12.5px; }
+.part-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.part-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.part-open { color: var(--green); }
+.part:hover .part-open { color: var(--ink); }
+
+.checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.checklist li span:first-child { color: var(--green); font-family: var(--mono); }
+.checklist a { text-decoration: none; border-bottom: 1px solid transparent; }
+.checklist a:hover { border-bottom-color: var(--green); color: var(--green); }
+.checklist small { display: block; color: var(--muted); font-size: 11px; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); }
+.pager a { display: grid; gap: 3px; padding: 12px 0; text-decoration: none; }
+.pager span { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.pager strong { font: 600 15px var(--serif); }
+.pager a:hover strong { color: var(--green); }
+.pager .next { margin-left: auto; text-align: right; }
+
+@media (max-width: 760px) {
+  .container-main { width: 88vw; margin-bottom: 56px; }
+  .parts-grid, .checklist { grid-template-columns: 1fr; }
+  .part { padding: 18px; }
+}

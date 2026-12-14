@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 13 — React forms and React Router: controlled inputs, validation, a profile editor, routes, parameters, nested layouts, and a contact page.">
+  <title>Week 13 · React Forms &amp; Router | Mahmudjon Okhunov</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="week-container.css">
+</head>
+<body class="container-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><span class="wordmark-mark">WP</span><span>Course workbook</span></a>
+    <a class="back-link" href="portfolio.html">Mahmudjon’s portfolio <span aria-hidden="true">↗</span></a>
+    <span class="course-id">K0126002 <i></i> Gachon University</span>
+  </header>
+
+  <main class="container-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Coursework</a></li>
+        <li><span aria-current="page">Week 13</span></li>
+      </ol>
+    </nav>
+
+    <header class="week-head">
+      <p class="eyebrow">WEEK 13 · MONDAY &amp; FRIDAY</p>
+      <h1>React Forms &amp; Router</h1>
+      <p class="lead">
+        Forms where React owns every value, validation that explains itself, and then a
+        multi-page application built with React Router: parameters, nested layouts, a
+        contact page, and a designed 404.
+      </p>
+      <ul class="week-meta" aria-label="Week summary">
+        <li class="tag accent">10 tasks</li>
+        <li class="tag">Controlled inputs</li>
+        <li class="tag">Validation</li>
+        <li class="tag">React Router</li>
+        <li class="tag">useParams</li>
+      </ul>
+    </header>
+
+    <section class="parts-section" aria-labelledby="parts-title">
+      <div class="parts-head">
+        <h2 id="parts-title">Parts</h2>
+        <p>This week is split into 2 parts, plus the personal page</p>
+      </div>
+      <div class="parts-grid">
+        <a class="part" href="week13/dist/index.html">
+          <span class="part-kicker">Week 13 · Part 1</span>
+          <strong>React Forms</strong>
+          <span class="part-desc">
+            Character counters, a contact form with inline validation, a skills checklist,
+            DOM refs, a three-step registration wizard, and the student profile editor
+            homework with a live preview card.
+          </span>
+          <span class="part-tags">
+            <span class="tag">Controlled inputs</span>
+            <span class="tag">Validation</span>
+            <span class="tag">Refs</span>
+            <span class="tag">Profile editor</span>
+          </span>
+          <span class="part-foot"><span>6 exercises · 1 homework</span><span class="part-open">Open →</span></span>
+        </a>
+
+        <a class="part" href="week13/dist/week13_2.html">
+          <span class="part-kicker">Week 13 · Part 2</span>
+          <strong>React Router archive</strong>
+          <span class="part-desc">
+            A routed portfolio: home, about, projects, project detail, a course catalogue
+            driven by <code>useParams</code>, nested settings routes, a contact page, and a
+            404 fallback.
+          </span>
+          <span class="part-tags">
+            <span class="tag">Link</span>
+            <span class="tag">useParams</span>
+            <span class="tag">Nested routes</span>
+            <span class="tag">404</span>
+          </span>
+          <span class="part-foot"><span>4 exercises · 1 challenge · 1 homework</span><span class="part-open">Open →</span></span>
+        </a>
+
+        <a class="part feature-part" href="portfolio.html">
+          <span class="part-kicker">Week 13 · Personal page</span>
+          <strong>React on my own portfolio</strong>
+          <span class="part-desc">
+            The personal page now carries a live React widget: a filterable skills grid with
+            a running local clock, mounted into the static page with <code>createRoot</code>.
+            It uses <code>useState</code>, <code>useMemo</code>, and <code>useEffect</code> —
+            the same patterns as the lecture exercises.
+          </span>
+          <span class="part-tags">
+            <span class="tag">useState</span>
+            <span class="tag">useMemo</span>
+            <span class="tag">useEffect</span>
+            <span class="tag">createRoot</span>
+          </span>
+          <span class="part-foot"><span>Relevant React element inside the personal page</span><span class="part-open">Open →</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parts-section" aria-labelledby="tasks-title">
+      <div class="parts-head">
+        <h2 id="tasks-title">What is inside</h2>
+        <p>Every lecture task, numbered the way the slides number them</p>
+      </div>
+      <ul class="checklist">
+        <li><span>E1</span><span><a href="week13/dist/index.html#exercises">Live character counter</a><small>200-character limit with a live count.</small></span></li>
+        <li><span>E2</span><span><a href="week13/dist/index.html#exercises">Contact form validation</a><small>Inline errors, then a thank-you state.</small></span></li>
+        <li><span>E3</span><span><a href="week13/dist/index.html#exercises">Skills checklist</a><small>Array state and a warning past three picks.</small></span></li>
+        <li><span>E4</span><span><a href="week13/dist/index.html#exercises">Login validation</a><small>preventDefault plus an errors object.</small></span></li>
+        <li><span>E5</span><span><a href="week13/dist/index.html#exercises">Refs for DOM and files</a><small>Focus an input, read a chosen file.</small></span></li>
+        <li><span>C1</span><span><a href="week13/dist/index.html#exercises">Three-step registration</a><small>One form object across steps, review at the end.</small></span></li>
+        <li><span>HW</span><span><a href="week13/dist/index.html#profile">Student profile editor</a><small>ID, major, year, bio, photo, tags, preview card.</small></span></li>
+        <li><span>E1–4</span><span><a href="week13/dist/week13_2.html#/lab">Router lab</a><small>Link vs anchor, useParams, replace, nested routes.</small></span></li>
+        <li><span>C1</span><span><a href="week13/dist/week13_2.html#/courses">Course catalog challenge</a><small>Filter, search, and a detail route per code.</small></span></li>
+        <li><span>HW</span><span><a href="week13/dist/week13_2.html#/contact">Portfolio + contact route</a><small>Controlled form, shared data module, 404.</small></span></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Weeks">
+      <a href="week12container.html"><span>Previous</span><strong>← Week 12 · React State &amp; Effects</strong></a>
+      <a class="next" href="portfolio.html"><span>Next</span><strong>Personal portfolio →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>MAHMUDJON OKHUNOV · 202537229 · K0126002</span>
+    <a href="index.html">All weeks</a>
+  </footer>
+</body>
+</html>

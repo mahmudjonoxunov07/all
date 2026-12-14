@@ -15,7 +15,9 @@ export default defineConfig({
         week12_2: resolve('src/week12_2.html'),
       },
       output: {
-        entryFileNames: 'assets/[name].js',
+        // Content hashes so a redeploy cannot serve a stale bundle from cache.
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash][extname]',
       },
     },
   },

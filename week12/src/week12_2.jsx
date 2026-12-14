@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './week12_2.css';
 import './effects-design.css';
@@ -109,24 +109,99 @@ function ThemeSync() {
   );
 }
 
-function DocumentTitle() {
-  const [count, setCount] = useState(3);
+function TitleEditor() {
+  const [text, setText] = useState('');
+  const originalTitle = useRef(document.title);
 
   useEffect(() => {
-    document.title = `Inbox (${count}) · Week 12_2`;
-  }, [count]);
+    document.title = text.trim() || originalTitle.current;
+    return () => {
+      document.title = originalTitle.current;
+    };
+  }, [text]);
 
   return (
     <div className="title-demo">
-      <p><strong>{count}</strong> unread messages</p>
-      <div>
-        <button type="button" onClick={() => setCount((value) => value + 1)}>Add</button>
-        <button type="button" onClick={() => setCount((value) => Math.max(0, value - 1))}>Read one</button>
-      </div>
-      <small>The browser tab title updates with the count.</small>
+      <label htmlFor="title-text">Tab title</label>
+      <input
+        id="title-text"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        placeholder="Type to change the browser tab…"
+      />
+      <small>Empty input restores “{originalTitle.current}”. Cleanup runs on unmount.</small>
     </div>
   );
 }
+
+function UserProfile() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchUser() {
+      try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/users/1', {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('Failed to fetch the user');
+        const data = await response.json();
+        setUser(data);
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') setError(requestError.message);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+
+    fetchUser();
+    return () => controller.abort();
+  }, []);
+
+  if (loading) return <p className="status" role="status">Loading…</p>;
+  if (error) return <p className="error" role="alert">Error: {error}</p>;
+
+  return (
+    <div className="user-demo">
+      <span className="user-avatar" aria-hidden="true">{user.name.slice(0, 1)}</span>
+      <div>
+        <h4>{user.name}</h4>
+        <p>{user.email}</p>
+        <small>{user.company?.name} · {user.address?.city}</small>
+      </div>
+    </div>
+  );
+}
+
+function Stopwatch() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const remainder = String(seconds % 60).padStart(2, '0');
+
+  return (
+    <div className="stopwatch-demo">
+      <p className="stopwatch-time" aria-live="polite">{minutes}:{remainder}</p>
+      <div className="stopwatch-actions">
+        <button type="button" onClick={() => setRunning(true)}>Start</button>
+        <button type="button" onClick={() => setRunning(false)}>Stop</button>
+        <button type="button" onClick={() => { setRunning(false); setSeconds(0); }}>Reset</button>
+      </div>
+      <small>setInterval lives inside useEffect; cleanup clears it on stop and unmount.</small>
+    </div>
+  );
+}
+
 
 function GitHubLookup() {
   const [username, setUsername] = useState('octocat');
@@ -217,14 +292,192 @@ function DerivedName() {
   );
 }
 
+const WEATHER_CODES = {
+  0: ['Clear sky', '☀'],
+  1: ['Mainly clear', '🌤'],
+  2: ['Partly cloudy', '⛅'],
+  3: ['Overcast', '☁'],
+  45: ['Fog', '🌫'],
+  48: ['Rime fog', '🌫'],
+  51: ['Light drizzle', '🌦'],
+  53: ['Drizzle', '🌦'],
+  55: ['Dense drizzle', '🌧'],
+  56: ['Freezing drizzle', '🌧'],
+  57: ['Freezing drizzle', '🌧'],
+  61: ['Light rain', '🌦'],
+  63: ['Rain', '🌧'],
+  65: ['Heavy rain', '🌧'],
+  66: ['Freezing rain', '🌧'],
+  67: ['Freezing rain', '🌧'],
+  71: ['Light snow', '🌨'],
+  73: ['Snow', '🌨'],
+  75: ['Heavy snow', '❄'],
+  77: ['Snow grains', '🌨'],
+  80: ['Rain showers', '🌦'],
+  81: ['Rain showers', '🌧'],
+  82: ['Violent showers', '⛈'],
+  85: ['Snow showers', '🌨'],
+  86: ['Snow showers', '❄'],
+  95: ['Thunderstorm', '⛈'],
+  96: ['Thunderstorm with hail', '⛈'],
+  99: ['Thunderstorm with hail', '⛈'],
+};
+
+function describeWeather(code) {
+  return WEATHER_CODES[code] || ['Unknown conditions', '◌'];
+}
+
+function WeatherDashboard() {
+  // The homework widget: city search → geocoding → forecast inside useEffect.
+  // Initial coordinates keep live data on screen before the first interaction.
+  const [query, setQuery] = useState('Seongnam');
+  const [place, setPlace] = useState('Seongnam, Republic of Korea');
+  const [coords, setCoords] = useState({ lat: 37.4201, lon: 127.1265 });
+  const [weather, setWeather] = useState(null);
+  const [status, setStatus] = useState('loading');
+  const [error, setError] = useState('');
+  const [locating, setLocating] = useState(false);
+
+  useEffect(() => {
+    if (!coords) return undefined;
+    const controller = new AbortController();
+
+    async function loadWeather() {
+      setStatus('loading');
+      setError('');
+      try {
+        const params = new URLSearchParams({
+          latitude: coords.lat,
+          longitude: coords.lon,
+          current: 'temperature_2m,wind_speed_10m,weather_code',
+          timezone: 'auto',
+        });
+        const response = await fetch(
+          `https://api.open-meteo.com/v1/forecast?${params}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) throw new Error('The weather service is unavailable');
+        const data = await response.json();
+        setWeather(data.current);
+        setStatus('success');
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') {
+          setError(requestError.message);
+          setStatus('error');
+        }
+      }
+    }
+
+    loadWeather();
+    return () => controller.abort();
+  }, [coords]);
+
+  async function search(event) {
+    event.preventDefault();
+    const name = query.trim();
+    if (!name) return;
+
+    setStatus('loading');
+    setError('');
+    try {
+      const params = new URLSearchParams({ name, count: '1', language: 'en', format: 'json' });
+      const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+      if (!response.ok) throw new Error('Could not search for that city');
+      const data = await response.json();
+      const hit = data.results?.[0];
+      if (!hit) throw new Error('City not found. Try another spelling.');
+      setPlace([hit.name, hit.admin1, hit.country].filter(Boolean).join(', '));
+      setCoords({ lat: hit.latitude, lon: hit.longitude });
+    } catch (requestError) {
+      setError(requestError.message);
+      setStatus('error');
+    }
+  }
+
+  function useMyLocation() {
+    if (!navigator.geolocation) {
+      setError('Geolocation is not available in this browser');
+      setStatus('error');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        setPlace('My current location');
+        setCoords({
+          lat: position.coords.latitude.toFixed(3),
+          lon: position.coords.longitude.toFixed(3),
+        });
+      },
+      () => {
+        setLocating(false);
+        setError('Location permission denied. Search for a city instead.');
+        setStatus('error');
+      },
+      { timeout: 10000 },
+    );
+  }
+
+  const [label, icon] = weather ? describeWeather(weather.weather_code) : ['', ''];
+
+  return (
+    <div className="weather-demo">
+      <form className="weather-form" onSubmit={search}>
+        <label htmlFor="weather-city">City</label>
+        <div>
+          <input
+            id="weather-city"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Seoul, Tashkent, London…"
+          />
+          <button type="submit">Search</button>
+        </div>
+        <button className="weather-locate" type="button" onClick={useMyLocation} disabled={locating}>
+          {locating ? 'Locating…' : 'Use my location'}
+        </button>
+      </form>
+
+      <div className="weather-card" aria-live="polite">
+        <p className="weather-place">{place}</p>
+        {status === 'loading' && <p className="status" role="status">Loading weather…</p>}
+        {status === 'error' && <p className="error" role="alert">{error}</p>}
+        {status === 'success' && weather && (
+          <>
+            <div className="weather-main">
+              <span className="weather-icon" aria-hidden="true">{icon}</span>
+              <p className="weather-temp">{Math.round(weather.temperature_2m * 10) / 10}<small>°C</small></p>
+            </div>
+            <p className="weather-label">{label}</p>
+            <dl className="weather-meta">
+              <div><dt>Wind</dt><dd>{weather.wind_speed_10m} km/h</dd></div>
+              <div><dt>Updated</dt><dd>{new Date(weather.time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</dd></div>
+            </dl>
+            <small>Open-Meteo · no API key · fetched in useEffect</small>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function App() {
+  // Deep links from the week container (…/week12_2.html#weather) arrive before
+  // the React tree mounts, so jump to the anchor after the first render.
+  useEffect(() => {
+    if (!window.location.hash) return;
+    document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' });
+  }, []);
+
   return (
     <div className="page-shell">
       <header className="site-header">
-        <a className="wordmark" href="../../index.html" aria-label="Coursework home">MO<span>.</span></a>
+        <a className="wordmark" href="../../index.html">MO<span>.</span><span className="visually-hidden">Coursework home</span></a>
         <nav aria-label="Page navigation">
           <a href="#samples">Samples</a>
           <a href="#exercises">Exercises</a>
+          <a href="#weather">Homework</a>
         </nav>
         <a className="header-link" href="./index.html">Shopping cart <span aria-hidden="true">↗</span></a>
       </header>
@@ -288,6 +541,12 @@ function App() {
   localStorage.setItem('theme', theme);
 }, [theme]);`}</CodeDisclosure>
             </article>
+            <article className="sample-card">
+              <p className="sample-label">DERIVED VALUE</p>
+              <h3>No effect needed</h3>
+              <DerivedName />
+              <CodeDisclosure>{`const fullName = \`\${first} \${last}\`.trim();`}</CodeDisclosure>
+            </article>
           </div>
         </section>
 
@@ -305,19 +564,50 @@ function App() {
               number="E1"
               id="document-title"
               title="Sync the document title"
-              description="Change an external value—the browser tab title—when count changes."
+              description="A controlled input writes to document.title through useEffect; cleanup restores the original title."
               code={`useEffect(() => {
-  document.title = \`Inbox (\${count})\`;
-}, [count]);`}
+  document.title = text || 'WebPro';
+  return () => { document.title = 'WebPro'; };
+}, [text]);`}
             >
-              <DocumentTitle />
+              <TitleEditor />
             </Exercise>
 
             <Exercise
               number="E2"
-              id="github-fetch"
-              title="Fetch and display a GitHub user"
-              description="An async operation loads inside the effect, with loading, error, and abort cleanup states."
+              id="fetch-user"
+              title="Fetch a user from an API"
+              description="Load JSONPlaceholder once on mount, with Loading… and error states around the request."
+              code={`useEffect(() => {
+  async function load() {
+    const res = await fetch(url);
+    setUser(await res.json());
+  }
+  load();
+}, []);`}
+            >
+              <UserProfile />
+            </Exercise>
+
+            <Exercise
+              number="E3"
+              id="stopwatch"
+              title="Stopwatch with cleanup"
+              description="Start, stop, and reset a timer. The interval is created inside the effect and cleared by its cleanup."
+              code={`useEffect(() => {
+  if (!running) return;
+  const id = setInterval(() => setSeconds(s => s + 1), 1000);
+  return () => clearInterval(id);
+}, [running]);`}
+            >
+              <Stopwatch />
+            </Exercise>
+
+            <Exercise
+              number="C1"
+              id="github-lookup"
+              title="Challenge · GitHub user lookup"
+              description="Search the GitHub API with abort cleanup, a loading indicator, and a 404 error state."
               code={`useEffect(() => {
   const controller = new AbortController();
   fetch(url, { signal: controller.signal });
@@ -326,20 +616,30 @@ function App() {
             >
               <GitHubLookup />
             </Exercise>
-
-            <Exercise
-              number="E3"
-              id="derived-value"
-              title="Do not store a derived value"
-              description="When a value can be calculated from existing state, calculate it during rendering."
-              code={`const [first, setFirst] = useState('Ada');
-const [last, setLast] = useState('Lovelace');
-
-const fullName = \`\${first} \${last}\`.trim();`}
-            >
-              <DerivedName />
-            </Exercise>
           </div>
+
+          <article className="homework-card" id="weather" aria-labelledby="weather-title">
+            <div className="homework-heading">
+              <span className="exercise-number">HW</span>
+              <div>
+                <p className="exercise-origin">HOMEWORK · WEATHER DASHBOARD</p>
+                <h3 id="weather-title">Live weather from Open-Meteo</h3>
+              </div>
+            </div>
+            <p className="exercise-description">
+              Search any city, geocode it, then fetch current temperature, wind, and conditions
+              in a <code>useEffect</code> keyed on the coordinates. Includes loading, error, and
+              browser-geolocation states.
+            </p>
+            <WeatherDashboard />
+            <CodeDisclosure>{`useEffect(() => {
+  const controller = new AbortController();
+  fetch(forecastUrl, { signal: controller.signal })
+    .then(res => res.json())
+    .then(data => setWeather(data.current));
+  return () => controller.abort();
+}, [coords]);`}</CodeDisclosure>
+          </article>
         </section>
 
         <section className="takeaways" aria-labelledby="takeaway-title">

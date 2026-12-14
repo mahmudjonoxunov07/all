@@ -1,4 +1,4 @@
-import { StrictMode, useRef, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './week13_1.css';
 import './forms-design.css';
@@ -26,6 +26,346 @@ function Exercise({ number, id, title, description, code, children }) {
       <div className="exercise-demo">{children}</div>
       <CodeDisclosure>{code}</CodeDisclosure>
     </article>
+  );
+}
+
+const MAX_BIO = 200;
+const SKILL_OPTIONS = ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Python'];
+const MAJORS = [
+  'Computer Engineering',
+  'Software Engineering',
+  'Information Systems',
+  'Artificial Intelligence',
+];
+
+/* Exercise 1 — live character counter */
+function BioCounter() {
+  const [bio, setBio] = useState('');
+  const remaining = MAX_BIO - bio.length;
+  const atLimit = bio.length >= MAX_BIO;
+
+  return (
+    <div className="bio-demo">
+      <label htmlFor="bio-counter">Short bio</label>
+      <textarea
+        id="bio-counter"
+        value={bio}
+        rows={4}
+        maxLength={MAX_BIO}
+        disabled={atLimit}
+        onChange={(event) => setBio(event.target.value.slice(0, MAX_BIO))}
+        placeholder="Write up to 200 characters…"
+      />
+      <div className="bio-meter">
+        <p className={remaining < 20 ? 'is-low' : ''}>{bio.length} / {MAX_BIO}</p>
+        <small>{atLimit ? 'Limit reached — textarea disabled' : `${remaining} characters left`}</small>
+      </div>
+    </div>
+  );
+}
+
+/* Exercise 2 — contact form with validation and success state */
+function ContactForm() {
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [sentTo, setSentTo] = useState('');
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setForm((previous) => ({ ...previous, [name]: value }));
+    if (errors[name]) setErrors((previous) => ({ ...previous, [name]: '' }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = {};
+    if (!form.name.trim()) nextErrors.name = 'Name is required';
+    if (!form.email.trim()) {
+      nextErrors.email = 'Email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      nextErrors.email = 'Enter a valid email address';
+    }
+    if (!form.message.trim()) nextErrors.message = 'Message is required';
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setSentTo(form.name.trim());
+    setForm({ name: '', email: '', message: '' });
+    setErrors({});
+  }
+
+  if (sentTo) {
+    return (
+      <div className="contact-success" role="status">
+        <span aria-hidden="true">✓</span>
+        <h4>Thank you, {sentTo}!</h4>
+        <p>Your message was validated and the form has been reset.</p>
+        <button type="button" onClick={() => setSentTo('')}>Send another</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="contact-demo" onSubmit={handleSubmit} noValidate>
+      <label htmlFor="contact-name">Name</label>
+      <input
+        id="contact-name"
+        name="name"
+        value={form.name}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.name)}
+        aria-describedby={errors.name ? 'contact-name-error' : undefined}
+      />
+      {errors.name && <small className="field-error" id="contact-name-error">{errors.name}</small>}
+
+      <label htmlFor="contact-email">Email</label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        value={form.email}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.email)}
+        aria-describedby={errors.email ? 'contact-email-error' : undefined}
+      />
+      {errors.email && <small className="field-error" id="contact-email-error">{errors.email}</small>}
+
+      <label htmlFor="contact-message">Message</label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows={3}
+        value={form.message}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.message)}
+        aria-describedby={errors.message ? 'contact-message-error' : undefined}
+      />
+      {errors.message && <small className="field-error" id="contact-message-error">{errors.message}</small>}
+
+      <button type="submit">Send message</button>
+    </form>
+  );
+}
+
+/* Exercise 3 — skills checklist with a live counter and a limit warning */
+function SkillPicker() {
+  const [selected, setSelected] = useState(['HTML', 'CSS']);
+
+  function toggle(skill, checked) {
+    setSelected((previous) => (
+      checked ? [...previous, skill] : previous.filter((item) => item !== skill)
+    ));
+  }
+
+  return (
+    <div className="skills-demo">
+      <p className="skills-count">
+        Selected <strong>{selected.length}</strong> / 3
+      </p>
+      {selected.length > 3 && (
+        <p className="skills-warning" role="alert">Please select at most 3 skills.</p>
+      )}
+      <div className="skills-list">
+        {SKILL_OPTIONS.map((skill) => (
+          <label className="skill-check" key={skill}>
+            <input
+              type="checkbox"
+              checked={selected.includes(skill)}
+              onChange={(event) => toggle(skill, event.target.checked)}
+            />
+            {skill}
+          </label>
+        ))}
+      </div>
+      <p className="skills-selected">
+        {selected.length ? selected.join(' · ') : 'No skills selected yet.'}
+      </p>
+    </div>
+  );
+}
+
+/* Homework — student profile editor with a live preview card */
+function ProfileEditor() {
+  const [form, setForm] = useState({
+    name: 'Mahmudjon Okhunov',
+    studentId: '202537229',
+    major: 'Computer Engineering',
+    year: '2',
+    bio: 'Computer engineering student at Gachon University. I build accessible interfaces and learn by rebuilding each idea from scratch.',
+  });
+  const [errors, setErrors] = useState({});
+  const [skills, setSkills] = useState(['React', 'CSS', 'JavaScript']);
+  const [skillDraft, setSkillDraft] = useState('');
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [preview, setPreview] = useState(null);
+  const fileRef = useRef(null);
+
+  useEffect(() => {
+    // Object URLs are temporary; release the previous one when it changes.
+    return () => {
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+    };
+  }, [photoUrl]);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setForm((previous) => ({ ...previous, [name]: value }));
+    if (errors[name]) setErrors((previous) => ({ ...previous, [name]: '' }));
+  }
+
+  function handlePhoto(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setPhotoUrl(URL.createObjectURL(file));
+  }
+
+  function addSkill(event) {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    const clean = skillDraft.trim();
+    if (!clean || skills.includes(clean) || skills.length >= 6) return;
+    setSkills((previous) => [...previous, clean]);
+    setSkillDraft('');
+  }
+
+  function removeSkill(skill) {
+    setSkills((previous) => previous.filter((item) => item !== skill));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = {};
+    if (form.name.trim().length < 2) nextErrors.name = 'Enter at least 2 characters';
+    if (!/^\d{9,10}$/.test(form.studentId)) nextErrors.studentId = 'Student ID must be 9–10 digits';
+    if (!form.major) nextErrors.major = 'Choose a major';
+    if (!form.year) nextErrors.year = 'Choose a year';
+    if (!form.bio.trim()) {
+      nextErrors.bio = 'Bio is required';
+    } else if (form.bio.length > MAX_BIO) {
+      nextErrors.bio = 'Bio must stay under 200 characters';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setPreview({ ...form, skills, photoUrl });
+  }
+
+  return (
+    <div className="profile-workbench">
+      <form className="profile-demo" onSubmit={handleSubmit} noValidate>
+        <label htmlFor="profile-name">Full name</label>
+        <input
+          id="profile-name"
+          name="name"
+          value={form.name}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.name)}
+        />
+        {errors.name && <small className="field-error">{errors.name}</small>}
+
+        <label htmlFor="profile-id">Student ID</label>
+        <input
+          id="profile-id"
+          name="studentId"
+          value={form.studentId}
+          onChange={handleChange}
+          inputMode="numeric"
+          maxLength={10}
+          aria-invalid={Boolean(errors.studentId)}
+        />
+        {errors.studentId && <small className="field-error">{errors.studentId}</small>}
+
+        <label htmlFor="profile-major">Major</label>
+        <select id="profile-major" name="major" value={form.major} onChange={handleChange}>
+          {MAJORS.map((major) => <option key={major} value={major}>{major}</option>)}
+        </select>
+
+        <fieldset className="profile-years">
+          <legend>Year</legend>
+          {['1', '2', '3', '4'].map((year) => (
+            <label className="radio-label" key={year}>
+              <input
+                type="radio"
+                name="year"
+                value={year}
+                checked={form.year === year}
+                onChange={handleChange}
+              />
+              {year}
+            </label>
+          ))}
+        </fieldset>
+
+        <label htmlFor="profile-bio">Bio <span>{form.bio.length} / {MAX_BIO}</span></label>
+        <textarea
+          id="profile-bio"
+          name="bio"
+          rows={3}
+          value={form.bio}
+          maxLength={MAX_BIO}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.bio)}
+        />
+        {errors.bio && <small className="field-error">{errors.bio}</small>}
+
+        <label htmlFor="profile-photo">Photo</label>
+        <input id="profile-photo" ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} />
+
+        <label htmlFor="profile-skill">Skills <span>Enter to add</span></label>
+        <input
+          id="profile-skill"
+          value={skillDraft}
+          onChange={(event) => setSkillDraft(event.target.value)}
+          onKeyDown={addSkill}
+          placeholder="React, TypeScript…"
+          maxLength={24}
+        />
+        <ul className="tag-list" aria-label="Selected skills">
+          {skills.map((skill) => (
+            <li key={skill}>
+              {skill}
+              <button type="button" onClick={() => removeSkill(skill)} aria-label={`Remove ${skill}`}>×</button>
+            </li>
+          ))}
+        </ul>
+
+        <button className="profile-submit" type="submit">Generate profile preview</button>
+      </form>
+
+      <div className="preview-column">
+        {preview ? (
+          <article className="profile-preview" aria-live="polite">
+            <div className="preview-portrait">
+              {preview.photoUrl
+                ? <img src={preview.photoUrl} alt={`${preview.name} portrait`} />
+                : <span aria-hidden="true">{preview.name.slice(0, 2).toUpperCase()}</span>}
+            </div>
+            <p className="preview-kicker">PROFILE PREVIEW</p>
+            <h4>{preview.name}</h4>
+            <p className="preview-meta">ID {preview.studentId} · Year {preview.year}</p>
+            <p className="preview-major">{preview.major}</p>
+            <p className="preview-bio">{preview.bio}</p>
+            <small>{preview.bio.length} / {MAX_BIO} characters</small>
+            <ul className="preview-tags">
+              {preview.skills.map((skill) => <li key={skill}>{skill}</li>)}
+            </ul>
+            <button type="button" onClick={() => setPreview(null)}>Edit again</button>
+          </article>
+        ) : (
+          <div className="preview-empty">
+            <span aria-hidden="true">◫</span>
+            <p>Your preview card appears here.</p>
+            <small>Fill the form and press “Generate profile preview”.</small>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -281,13 +621,20 @@ function WizardExercise() {
 }
 
 function App() {
+  // Anchored links from the week container land before mount; scroll once rendered.
+  useEffect(() => {
+    if (!window.location.hash) return;
+    document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' });
+  }, []);
+
   return (
     <div className="page-shell">
       <header className="site-header">
-        <a className="wordmark" href="../../index.html" aria-label="Coursework home">MO<span>.</span></a>
+        <a className="wordmark" href="../../index.html">MO<span>.</span><span className="visually-hidden">Coursework home</span></a>
         <nav aria-label="Page navigation">
           <a href="#samples">Samples</a>
           <a href="#exercises">Exercises</a>
+          <a href="#profile">Homework</a>
           <a href="#quiz">Quiz</a>
         </nav>
         <a className="header-link" href="../../index.html">Coursework <span aria-hidden="true">↗</span></a>
@@ -364,8 +711,58 @@ setForm(previous => ({
           <div className="exercise-grid">
             <Exercise
               number="E1"
+              id="bio-counter"
+              title="Live character counter"
+              description="A controlled textarea limited to 200 characters, with a live count and a disabled state at the limit."
+              code={`const [bio, setBio] = useState('');
+const remaining = 200 - bio.length;
+
+<textarea
+  value={bio}
+  maxLength={200}
+  disabled={bio.length >= 200}
+  onChange={e => setBio(e.target.value)}
+/>`}
+            >
+              <BioCounter />
+            </Exercise>
+
+            <Exercise
+              number="E2"
+              id="contact-form"
+              title="Contact form with validation"
+              description="Validate name, email, and message on submit; show inline errors, then a thank-you state that resets the fields."
+              code={`if (!form.name.trim()) errs.name = 'Name is required';
+if (!/\\S+@\\S+\\.\\S+/.test(form.email)) errs.email = 'Invalid email';
+if (!form.message.trim()) errs.message = 'Message is required';
+
+if (Object.keys(errs).length) setErrors(errs);`}
+            >
+              <ContactForm />
+            </Exercise>
+
+            <Exercise
+              number="E3"
+              id="skills-checklist"
+              title="Skills checklist with counter"
+              description="Six checkboxes backed by an array; the counter updates live and a warning appears above three selections."
+              code={`const [selected, setSelected] = useState([]);
+
+function toggle(skill, checked) {
+  setSelected(prev =>
+    checked ? [...prev, skill] : prev.filter(s => s !== skill)
+  );
+}
+
+{selected.length > 3 && <p>Please select at most 3 skills.</p>}`}
+            >
+              <SkillPicker />
+            </Exercise>
+
+            <Exercise
+              number="E4"
               id="login-validation"
-              title="Submit and validate"
+              title="Submit and validate a login"
               description="Prevent the browser reload, collect errors in an object, and show accessible inline feedback."
               code={`function handleSubmit(event) {
   event.preventDefault();
@@ -380,7 +777,7 @@ setForm(previous => ({
             </Exercise>
 
             <Exercise
-              number="E2"
+              number="E5"
               id="ref-and-files"
               title="Use refs for DOM and files"
               description="Use a ref to focus an input and read the file chosen by an uncontrolled file input."
@@ -393,9 +790,9 @@ const file = fileRef.current.files[0];`}
             </Exercise>
 
             <Exercise
-              number="E3"
+              number="C1"
               id="registration-wizard"
-              title="Build a 3-step registration"
+              title="Challenge · 3-step registration"
               description="Keep one form object across steps, validate before Next is enabled, and review all values at the end."
               code={`const stepValid =
   step === 1
@@ -407,6 +804,23 @@ const file = fileRef.current.files[0];`}
               <WizardExercise />
             </Exercise>
           </div>
+
+          <article className="homework-card" id="profile" aria-labelledby="profile-title">
+            <div className="homework-heading">
+              <span className="exercise-number">HW</span>
+              <div>
+                <p className="exercise-origin">HOMEWORK · STUDENT PROFILE EDITOR</p>
+                <h3 id="profile-title">A personal page, built from a form</h3>
+              </div>
+            </div>
+            <p className="exercise-description">
+              The graded homework: a full student profile editor with a 9–10 digit student ID,
+              major dropdown, year radios, a 200-character bio, a photo preview, and
+              removable skill tags. Submitting renders the Profile Preview card — the
+              React element added to the personal page.
+            </p>
+            <ProfileEditor />
+          </article>
         </section>
 
         <section className="quiz-section" id="quiz" aria-labelledby="quiz-title">

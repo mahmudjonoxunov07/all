@@ -1,7 +1,9 @@
-import { StrictMode, useMemo, useState } from 'react';
+import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import './storefront-design.css';
+import './state-lab.css';
+import StateLab from './state-lab.jsx';
 
 import canvasTote from './assets/products/canvas-tote.jpg';
 import studioHeadphones from './assets/products/studio-headphones.jpg';
@@ -62,7 +64,7 @@ function formatPrice(value) {
   }).format(value);
 }
 
-function App() {
+function ShoppingCart() {
   const [cart, setCart] = useState([]);
 
   const cartCount = useMemo(
@@ -108,18 +110,7 @@ function App() {
   }
 
   return (
-    <div className="shop">
-      <header className="shop-header">
-        <a className="brand" href="../../index.html" aria-label="Back to coursework">
-          <span className="brand-mark" aria-hidden="true">MO</span>
-          <span>MAHMUDJON / MARKET</span>
-        </a>
-        <nav aria-label="Shop navigation">
-          <a className="active" href="#products">Shop</a>
-          <a href="#cart">Cart <span className="cart-badge">{cartCount}</span></a>
-        </nav>
-      </header>
-
+    <div className="shop shop--embedded">
       <main className="shop-layout">
         <section className="product-section" id="products" aria-labelledby="shop-title">
           <div className="title-row">
@@ -215,9 +206,54 @@ function App() {
           </div>
         </aside>
       </main>
-      <footer className="shop-footer">
-        <a href="../../index.html">Coursework home <span aria-hidden="true">↗</span></a>
-        <span>Mahmudjon Okhunov · React state practice</span>
+    </div>
+  );
+}
+
+function App() {
+  // Deep links from the week container (…/index.html#homework) land before
+  // React finishes mounting, so scroll to the anchor once the tree exists.
+  useEffect(() => {
+    if (!window.location.hash) return;
+    document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' });
+  }, []);
+
+  return (
+    <div className="week12-page">
+      <header className="wk12-header">
+        <a className="wk12-brand" href="../../index.html">
+          <span aria-hidden="true">MO</span>
+          Week 12.1 · React State
+        </a>
+        <nav className="wk12-nav" aria-label="Page navigation">
+          <a href="#exercises">Exercises</a>
+          <a href="#homework">Homework</a>
+          <a href="./week12_2.html">Week 12.2 →</a>
+        </nav>
+      </header>
+
+      <main>
+        <StateLab />
+
+        <section className="homework-section" id="homework" aria-labelledby="homework-title">
+          <div className="homework-banner">
+            <p className="lab-kicker">HOMEWORK · INTERACTIVE SHOPPING CART</p>
+            <h2 id="homework-title">One cart, every derived value.</h2>
+            <p>
+              Six products, add and remove controls, per-item quantity, and a
+              sidebar whose count and subtotal are computed from a single cart
+              array. Built as the <code>ShoppingCart</code> component for the
+              Week 12 Monday homework.
+            </p>
+          </div>
+          <ShoppingCart />
+        </section>
+      </main>
+
+      <footer className="wk12-footer">
+        <a href="../../index.html">Coursework home ↑</a>
+        <span>Mahmudjon Okhunov · Week 12.1 · useState</span>
+        <a href="./week12_2.html">Next: React Effects →</a>
       </footer>
     </div>
   );

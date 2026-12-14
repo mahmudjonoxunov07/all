@@ -827,3 +827,321 @@ code {
 
   .wordmark-text small { display: none; }
 }
+
+/* ---------- Week 13.2 additions: catalogue, router lab, settings, contact ---------- */
+
+.catalog-page,
+.lab-page,
+.settings-page,
+.contact-page { padding-top: 72px; }
+
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 28px 0 10px;
+}
+
+.catalog-search { display: grid; gap: 6px; min-width: min(340px, 100%); }
+.catalog-search span {
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.catalog-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+}
+.catalog-search input:focus-visible { border-color: var(--cobalt); }
+
+.result-count {
+  margin: 4px 0 18px;
+  color: var(--muted);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.course-card:hover { transform: translateY(-3px); border-color: var(--ink); }
+
+.course-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.course-code {
+  color: var(--cobalt);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.course-credits { color: var(--muted); font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; }
+
+.course-title { font-size: 1.2rem; line-height: 1.2; }
+.course-title a { text-decoration: none; }
+.course-title a:hover { color: var(--cobalt); }
+
+.course-meta { margin: 0; color: #a83c14; font-size: .68rem; font-weight: 700; }
+.course-summary { margin: 0; color: var(--ink-soft); font-size: .78rem; line-height: 1.6; }
+.course-card .chip-row { margin: 2px 0 0; }
+.course-card .project-cta { margin-top: auto; }
+
+/* Router lab */
+
+.lab-list { display: grid; gap: 18px; margin-top: 28px; }
+
+.lab-card {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.lab-card-head { display: flex; align-items: baseline; gap: 12px; }
+.lab-card-head h2 { font-size: 1.3rem; }
+.lab-card-summary { margin: 0; max-width: 70ch; color: var(--ink-soft); font-size: .82rem; }
+
+.lab-demo-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 18px;
+  border: 1px dashed var(--line-strong);
+  background: var(--paper);
+}
+
+.lab-demo-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lab-counter {
+  margin: 0;
+  color: var(--cobalt);
+  font-family: Georgia, serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-demo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-demo-actions .button { padding: 0 14px; min-height: 40px; }
+
+.lab-demo-note { margin: 0; max-width: 72ch; color: var(--muted); font-size: .72rem; line-height: 1.65; }
+
+.lab-field { display: grid; gap: 6px; max-width: 240px; }
+.lab-field span {
+  color: var(--muted);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lab-field input {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: ui-monospace, Consolas, monospace;
+  font-size: .82rem;
+}
+
+/* Nested settings */
+
+.settings-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 0;
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.settings-tabs {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.settings-tab {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.settings-tab:hover { background: var(--paper-raised); }
+.settings-tab.is-active { background: var(--ink); color: var(--paper-raised); }
+
+.settings-panel { padding: 28px; }
+.settings-panel h2 { margin-bottom: 8px; font-size: 1.3rem; }
+.settings-panel p { color: var(--ink-soft); font-size: .82rem; }
+.settings-note { color: var(--muted) !important; font-size: .76rem !important; }
+
+.settings-list { display: grid; gap: 10px; margin: 18px 0 0; }
+.settings-list div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.settings-list dt { color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.settings-list dd { margin: 0; font-size: .82rem; }
+
+/* Contact */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.contact-details { display: grid; gap: 12px; margin: 28px 0 0; }
+.contact-details div { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.contact-details dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.contact-details dd { margin: 0; font-size: .84rem; }
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+.contact-form label { display: grid; gap: 5px; }
+.contact-form label > span {
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .82rem;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form [aria-invalid="true"] { border-color: var(--orange); }
+.contact-form .button { justify-self: start; }
+.char-count { color: var(--muted); font-size: .62rem; }
+
+.contact-sent {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 320px;
+  padding: 32px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-raised);
+  text-align: center;
+}
+.contact-sent > span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--paper-raised);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.contact-sent h2 { color: var(--paper-raised); font-size: 1.4rem; }
+.contact-sent p { margin: 0 0 8px; color: var(--line); font-size: .8rem; max-width: 32ch; }
+.contact-sent .button-solid { background: var(--paper-raised); color: var(--ink); border-color: var(--paper-raised); }
+
+.field-error { color: var(--orange); font-size: .66rem; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+  .settings-shell { grid-template-columns: 1fr; }
+  .settings-tabs { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .settings-tab { border-bottom: 0; border-right: 1px solid var(--line); white-space: nowrap; }
+}
+
+@media (max-width: 620px) {
+  .course-grid { grid-template-columns: 1fr; }
+  .catalog-page, .lab-page, .settings-page, .contact-page { padding-top: 48px; }
+}
+
+@media (max-width: 620px) {
+  .nav-link { padding: 8px 8px; font-size: .74rem; }
+  .primary-nav { gap: 0; }
+}
+
+@media (max-width: 620px) {
+  .primary-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 2px;
+  }
+  .nav-link { padding: 7px 7px; font-size: .72rem; }
+}
+
+/* Contrast: the signal orange is decorative at large sizes but fails 4.5:1
+   as small text on paper, so labels use the darker shade. */
+.eyebrow,
+.project-number,
+.footer-mark { color: #a83c14; }
+
+/* Inline code sat 0.06 under the 4.5:1 threshold on the warm paper. */
+code { color: var(--ink-soft); }

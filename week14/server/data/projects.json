@@ -1,0 +1,30 @@
+[
+  {
+    "id": "all",
+    "name": "Web programming workbook",
+    "stack": "HTML · CSS · React",
+    "description": "Every lecture task from weeks 2–14, with week hubs and small React apps per topic.",
+    "url": "https://mahmudjonoxunov07.github.io/all/"
+  },
+  {
+    "id": "task11",
+    "name": "Student directory",
+    "stack": "JavaScript · DOM",
+    "description": "Searchable student cards built with plain JavaScript and a small data module.",
+    "url": "https://mahmudjonoxunov07.github.io/all/task11/"
+  },
+  {
+    "id": "week12",
+    "name": "Shopping cart and effects",
+    "stack": "React · useState · useEffect",
+    "description": "A storefront with quantities, plus fetch, stopwatch and weather demos.",
+    "url": "https://mahmudjonoxunov07.github.io/all/week12/dist/index.html"
+  },
+  {
+    "id": "week13",
+    "name": "Forms and router",
+    "stack": "React · Router",
+    "description": "Controlled forms with validation and a small course catalogue SPA.",
+    "url": "https://mahmudjonoxunov07.github.io/all/week13/dist/week13_2.html"
+  }
+]

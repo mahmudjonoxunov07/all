@@ -175,9 +175,9 @@ function ShoppingCart() {
                     <h3>{item.name}</h3>
                     <p>{formatPrice(item.price)}</p>
                     <div className="quantity-controls" aria-label={`Quantity for ${item.name}`}>
-                      <button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`}>−</button>
+                      <button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`}><span aria-hidden="true">&minus;</span></button>
                       <span>{item.quantity}</span>
-                      <button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`}>+</button>
+                      <button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`}><span aria-hidden="true">+</span></button>
                     </div>
                   </div>
                   <button

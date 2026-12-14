@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 /* Week 12.1 вЂ” React State (useState)
    The four practice tasks from the lecture, each in its own card.
@@ -65,7 +65,7 @@ function TaskList() {
             <li key={task.id}>
               <span>{task.text}</span>
               <button type="button" onClick={() => removeTask(task.id)} aria-label={`Remove ${task.text}`}>
-                Г—
+                <span aria-hidden="true">&times;</span>
               </button>
             </li>
           ))}

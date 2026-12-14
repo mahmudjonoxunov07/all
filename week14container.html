@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 14 — GitHub REST API and Node.js: a portfolio that loads repositories live, an http server with JSON routes, a grade calculator using fs, and a React client on the API.">
+  <title>Week 14 · GitHub API &amp; Node.js | Mahmudjon Okhunov</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="week-container.css">
+</head>
+<body class="container-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><span class="wordmark-mark">WP</span><span>Course workbook</span></a>
+    <a class="back-link" href="portfolio.html">Mahmudjon’s portfolio <span aria-hidden="true">↗</span></a>
+    <span class="course-id">K0126002 <i></i> Gachon University</span>
+  </header>
+
+  <main class="container-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Coursework</a></li>
+        <li><span aria-current="page">Week 14</span></li>
+      </ol>
+    </nav>
+
+    <header class="week-head">
+      <p class="eyebrow">WEEK 14 · MONDAY &amp; FRIDAY</p>
+      <h1>GitHub API &amp; Node.js</h1>
+      <p class="lead">
+        Data from the outside, then data from my own machine: a single-page portfolio that
+        reads repositories, commits and profile details live from the GitHub REST API, and a
+        Node.js server built on the <code>http</code> module that serves JSON from files.
+      </p>
+      <ul class="week-meta" aria-label="Week summary">
+        <li class="tag accent">1 project + 4 tasks</li>
+        <li class="tag">GitHub REST API</li>
+        <li class="tag">Node.js</li>
+        <li class="tag">fs / JSON</li>
+      </ul>
+    </header>
+
+    <section class="parts-section" aria-labelledby="parts-title">
+      <div class="parts-head">
+        <h2 id="parts-title">Parts</h2>
+        <p>This week is split into 2 parts</p>
+      </div>
+      <div class="parts-grid">
+        <a class="part" href="week14/dist/index.html">
+          <span class="part-kicker">Week 14 · Part 1</span>
+          <strong>GitHub API portfolio</strong>
+          <span class="part-desc">
+            A routed portfolio with a brief, ten newest repositories filterable by language, a
+            detail page per repository with its last three commits, and an about page from the
+            profile endpoint. One custom hook owns loading, errors, caching and abort.
+          </span>
+          <span class="part-tags">
+            <span class="tag">REST API</span>
+            <span class="tag">useFetch</span>
+            <span class="tag">useParams</span>
+            <span class="tag">Cache</span>
+          </span>
+          <span class="part-foot"><span>1 project · 4 checks</span><span class="part-open">Open →</span></span>
+        </a>
+
+        <a class="part" href="week14/dist/week14_2.html">
+          <span class="part-kicker">Week 14 · Part 2</span>
+          <strong>Node.js on the server side</strong>
+          <span class="part-desc">
+            An <code>http</code> server with four JSON routes and a JSON 404, a grade calculator
+            that reads <code>students.json</code> and writes <code>grades.json</code> with
+            <code>fs/promises</code>, fs and module exercises, and a React client for
+            <code>GET /api/projects</code> with a bundled fallback.
+          </span>
+          <span class="part-tags">
+            <span class="tag">node:http</span>
+            <span class="tag">fs / JSON</span>
+            <span class="tag">Modules</span>
+            <span class="tag">React + API</span>
+          </span>
+          <span class="part-foot"><span>3 exercises · 1 homework</span><span class="part-open">Open →</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="parts-section" aria-labelledby="tasks-title">
+      <div class="parts-head">
+        <h2 id="tasks-title">What is inside</h2>
+        <p>Every lecture task, numbered the way the slides number them</p>
+      </div>
+      <ul class="checklist">
+        <li><span>HW</span><span><a href="week14/dist/index.html#/projects">Repository list from the API</a><small>Ten newest, filtered by language, searchable.</small></span></li>
+        <li><span>HW</span><span><a href="week14/dist/index.html#/projects/all">Repository detail with commits</a><small>Name from the URL, last three commits fetched.</small></span></li>
+        <li><span>HW</span><span><a href="week14/dist/index.html#/about">Profile from the users endpoint</a><small>Avatar, followers, repository count, join date.</small></span></li>
+        <li><span>HW</span><span><a href="week14/dist/index.html#/">One useFetch-style hook</a><small>Loading, errors, abort on cleanup, 5-minute cache.</small></span></li>
+        <li><span>E1</span><span><a href="week14/dist/week14_2.html#routes">Four routes and a JSON 404</a><small>node:http, CORS headers, status codes.</small></span></li>
+        <li><span>E2</span><span><a href="week14/dist/week14_2.html#grades">Grade calculator with fs</a><small>Reads students.json, writes grades.json, A–F.</small></span></li>
+        <li><span>E3</span><span><a href="week14/dist/week14_2.html#fs">fs and modules exercises</a><small>Sync vs async reads, exports, listing files.</small></span></li>
+        <li><span>HW</span><span><a href="week14/dist/week14_2.html#homework">React client on GET /api/projects</a><small>Live request, graceful bundled fallback.</small></span></li>
+        <li><span>+</span><span><a href="week14/dist/week14_2.html#server">The runnable server files</a><small>server.js, grades.js, three JSON data files.</small></span></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Weeks">
+      <a href="week13container.html"><span>Previous</span><strong>← Week 13 · React Forms &amp; Router</strong></a>
+      <a class="next" href="portfolio.html"><span>Next</span><strong>Personal portfolio →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>MAHMUDJON OKHUNOV · 202537229 · K0126002</span>
+    <a href="index.html">All weeks</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-14T10:38:58.113Z",
+  "students": [
+    {
+      "id": 202537229,
+      "name": "Mahmudjon Okhunov",
+      "scores": [
+        92,
+        88,
+        95
+      ],
+      "average": 91.7,
+      "letter": "A"
+    },
+    {
+      "id": 202537228,
+      "name": "Asadbek Nosirjonov",
+      "scores": [
+        85,
+        91,
+        79
+      ],
+      "average": 85,
+      "letter": "B"
+    },
+    {
+      "id": 202537216,
+      "name": "Diyorbek Khasanov",
+      "scores": [
+        74,
+        68,
+        81
+      ],
+      "average": 74.3,
+      "letter": "C"
+    },
+    {
+      "id": 202537204,
+      "name": "Sevinch Karimova",
+      "scores": [
+        98,
+        94,
+        97
+      ],
+      "average": 96.3,
+      "letter": "A"
+    },
+    {
+      "id": 202537241,
+      "name": "Javohir Tursunov",
+      "scores": [
+        61,
+        58,
+        70
+      ],
+      "average": 63,
+      "letter": "D"
+    },
+    {
+      "id": 202537233,
+      "name": "Malika Yusupova",
+      "scores": [
+        88,
+        83,
+        86
+      ],
+      "average": 85.7,
+      "letter": "B"
+    }
+  ],
+  "classAverage": 82.7
+}

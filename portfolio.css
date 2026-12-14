@@ -183,6 +183,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .weekly-card { transition: none; }
 }
 
-/* Week 13 — React widget section (mounted from week13/dist/assets) */
+/* Week 13 â€” React widget section (mounted from week13/dist/assets) */
 .skills-live { padding: 45px 0; border-top: 1px solid var(--line); }
 .skills-live .work-heading { margin-bottom: 22px; }

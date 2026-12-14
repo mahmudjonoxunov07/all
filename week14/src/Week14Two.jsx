@@ -693,7 +693,7 @@ export default function Week14Two() {
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="../../index.html">Web programming</a>
           <span aria-hidden="true">/</span>
-          <a href="../week14container.html">Week 14</a>
+          <a href="../../week14container.html">Week 14</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Part 2 · Node.js</span>
         </nav>
@@ -822,11 +822,11 @@ export default function Week14Two() {
         </section>
 
         <nav className="pager" aria-label="Week 14 parts">
-          <a href="../dist/index.html">
+          <a href="../14.1/index.html">
             <span>Previous</span>
             ← Part 1 · GitHub API
           </a>
-          <a href="../week14container.html">
+          <a href="../../week14container.html">
             <span>Week 14</span>
             All parts →
           </a>
@@ -838,8 +838,8 @@ export default function Week14Two() {
           <p>Week 14 · Part 2 — Node.js server, fs and JSON</p>
           <nav className="footer-nav" aria-label="Footer">
             <a href="../../index.html">Course index</a>
-            <a href="../week14container.html">Week 14 hub</a>
-            <a href="../dist/index.html">Part 1 · GitHub API →</a>
+            <a href="../../week14container.html">Week 14 hub</a>
+            <a href="../14.1/index.html">Part 1 · GitHub API →</a>
           </nav>
         </div>
       </footer>

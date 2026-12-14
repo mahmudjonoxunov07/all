@@ -43,7 +43,7 @@ export default function Brief({ Crumbs }) {
               <Link className="btn primary" to="/projects">
                 Browse repositories →
               </Link>
-              <a className="btn" href="../dist/week14_2.html">
+              <a className="btn" href="../14.2/index.html">
                 Part 2 · Node.js
               </a>
             </div>

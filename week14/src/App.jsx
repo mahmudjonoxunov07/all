@@ -16,7 +16,7 @@ function Crumbs({ part }) {
     <nav className="crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Web programming</a>
       <span aria-hidden="true">/</span>
-      <a href="../week14container.html">Week 14</a>
+      <a href="../../week14container.html">Week 14</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{part}</span>
     </nav>
@@ -74,8 +74,8 @@ function Footer() {
         <p>Week 14 · Part 1 — GitHub REST API portfolio</p>
         <nav className="footer-nav" aria-label="Footer">
           <a href="../../index.html">Course index</a>
-          <a href="../week14container.html">Week 14 hub</a>
-          <a href="../dist/week14_2.html">Part 2 · Node.js →</a>
+          <a href="../../week14container.html">Week 14 hub</a>
+          <a href="../14.2/index.html">Part 2 · Node.js →</a>
           <a href="https://github.com/mahmudjonoxunov07" target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>

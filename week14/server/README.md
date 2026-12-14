@@ -53,7 +53,7 @@ Letters: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60.
 
 ## How the page uses it
 
-The React page at `../dist/week14_2.html` tries `GET /api/projects` on mount.
+The React page at `../14.2/index.html` tries `GET /api/projects` on mount.
 On GitHub Pages there is no Node process, so the request fails and the page falls
 back to the same JSON bundled into the build — the "source" badge on the page shows
 which path was used. Start this server and the same code reads live data instead.

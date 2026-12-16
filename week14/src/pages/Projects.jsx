@@ -12,7 +12,7 @@ export default function Projects({ Crumbs }) {
   useDocumentTitle('Projects · GitHub API portfolio | Mahmudjon Okhunov');
 
   const { data: repos, loading, error } = useGitHub(
-    `/users/${GITHUB_USER}/repos?per_page=100&sort=updated`,
+    `/users/${GITHUB_USER}/repos?per_page=10&sort=updated`,
   );
   const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
@@ -25,6 +25,11 @@ export default function Projects({ Crumbs }) {
       counts.set(language, (counts.get(language) || 0) + 1);
     });
     const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    /* Keep the three languages named in the challenge visible even when the
+       ten newest repositories do not use one of them (the count reads 0). */
+    ['JavaScript', 'CSS', 'Python'].forEach((language) => {
+      if (!counts.has(language)) sorted.push([language, 0]);
+    });
     return { list: all, languages: sorted };
   }, [repos]);
 
@@ -42,7 +47,7 @@ export default function Projects({ Crumbs }) {
     });
   }, [list, filter, query]);
 
-  const shown = visible.slice(0, 10);
+  const shown = visible;
 
   return (
     <>
@@ -153,9 +158,17 @@ export default function Projects({ Crumbs }) {
                       {repo.description ||
                         'No description on GitHub yet — open the repository to see what is inside.'}
                     </p>
+                    {Array.isArray(repo.topics) && repo.topics.length > 0 && (
+                      <div className="topics">
+                        {repo.topics.slice(0, 3).map((topic) => (
+                          <span key={topic}>{topic}</span>
+                        ))}
+                      </div>
+                    )}
                     <div className="repo-foot">
                       <span>updated {timeAgo(repo.pushed_at || repo.updated_at)}</span>
                       <span>★ {repo.stargazers_count}</span>
+                      <span>⑂ {repo.forks_count}</span>
                       <span>{repo.private ? 'private' : 'public'}</span>
                     </div>
                   </Link>

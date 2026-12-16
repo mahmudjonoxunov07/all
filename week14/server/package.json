@@ -1,0 +1,15 @@
+{
+  "name": "week14-node-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 14 Node.js lab server: GET /, /time, /data, JSON API and a grade calculator CLI.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "grades": "node grades.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

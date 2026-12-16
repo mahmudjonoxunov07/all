@@ -45,7 +45,7 @@ function ProjectCard({
               href={caseStudyLink}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Read the ${title} case study`}
+              aria-label={`Read the ${title} case study (opens in a new tab)`}
             >
               <span>Case study</span>
               <span aria-hidden="true">↗</span>
@@ -59,7 +59,7 @@ function ProjectCard({
                   href={githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${title} on GitHub`}
+                  aria-label={`View ${title} on GitHub (opens in a new tab)`}
                 >
                   <span>GitHub</span>
                   <span aria-hidden="true">↗</span>
@@ -72,7 +72,7 @@ function ProjectCard({
                   href={demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${title}`}
+                  aria-label={`Visit ${title} — live project (opens in a new tab)`}
                 >
                   <span>Live project</span>
                   <span aria-hidden="true">↗</span>

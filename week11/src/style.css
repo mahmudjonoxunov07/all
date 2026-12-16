@@ -5,7 +5,7 @@
 
 .card-kicker {
   margin: 0 0 8px;
-  color: #777d73;
+  color: #5c6359;
   font-size: .55rem;
   font-weight: 750;
   letter-spacing: .12em;
@@ -45,7 +45,7 @@
 
 .exercise-origin {
   margin: 0 0 4px;
-  color: #777d73;
+  color: #5c6359;
   font-size: .55rem;
   font-weight: 750;
   letter-spacing: .1em;
@@ -244,7 +244,7 @@
 }
 
 .notification-warning .notification-icon {
-  color: #a56a16;
+  color: #8a570e;
 }
 
 .content-card .card-content {
@@ -278,7 +278,7 @@
 }
 
 .product-rating span:first-child {
-  color: #9a6b1f;
+  color: #7d5510;
   letter-spacing: .05em;
 }
 
@@ -289,7 +289,7 @@
 }
 
 .product-card.is-sold-out .stock-status {
-  color: #777d73;
+  color: #5c6359;
 }
 
 .grade-list li {

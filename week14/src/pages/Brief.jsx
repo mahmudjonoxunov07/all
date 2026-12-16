@@ -36,8 +36,9 @@ export default function Brief({ Crumbs }) {
             <p className="lead">
               Every number on this page is fetched at runtime from the GitHub REST API: my
               public repositories, their languages, stars and the last three commits of any
-              project. One custom <code>useGitHub</code> hook owns loading, errors and cleanup
-              for every screen.
+              project. One custom <code>useFetch</code> hook in{' '}
+              <code>src/hooks/useFetch.js</code> owns loading, errors, aborts and cleanup for
+              every screen.
             </p>
             <div className="btn-row">
               <Link className="btn primary" to="/projects">
@@ -112,6 +113,48 @@ export default function Brief({ Crumbs }) {
               <span className="log-note">{request.note}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="deliverables-title">
+        <div className="section-head">
+          <h2 id="deliverables-title">Monday&rsquo;s deliverables</h2>
+          <p>grading slide · 30% + 30% + 40%</p>
+        </div>
+        <div className="deliverable-grid">
+          <Link className="deliverable" to="/explorer">
+            <span className="deliverable-weight">30%</span>
+            <strong>Practice Challenge</strong>
+            <span>
+              GitHub Repository Explorer: type any username, see a loading spinner, a 404 error
+              message, repo cards with stars and language, and a bonus language filter.
+            </span>
+            <span className="deliverable-open">Open explorer →</span>
+          </Link>
+
+          <Link className="deliverable" to="/exercises">
+            <span className="deliverable-weight">30%</span>
+            <strong>Practice Exercises 1–4</strong>
+            <span>
+              async useEffect callbacks, a PostDetail component, response.json() vs JSON.parse,
+              and checking status plus content-type — with live demos.
+            </span>
+            <span className="deliverable-open">Open exercises →</span>
+          </Link>
+
+          <div className="deliverable">
+            <span className="deliverable-weight">40%</span>
+            <strong>Homework · GitHub-powered portfolio</strong>
+            <span>
+              Deployed on GitHub Pages: ten newest repositories filterable by language, a
+              <code> /projects/:name</code> detail page with the last three commits, an About
+              page from the profile endpoint, and one <code>useFetch</code> hook throughout.
+            </span>
+            <span className="deliverable-open">
+              <Link to="/projects">Projects →</Link> · <Link to="/about">About →</Link> ·{' '}
+              <code>src/hooks/useFetch.js</code>
+            </span>
+          </div>
         </div>
       </section>
 

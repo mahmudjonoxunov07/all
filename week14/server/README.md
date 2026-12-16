@@ -1,59 +1,72 @@
-# Week 14 · Part 2 — Node.js
+# Week 14 · Part 2 — Node.js lab
 
-The real server code for the Node.js homework. It is plain Node.js: no framework,
-no dependencies, so `npm install` is not needed here.
+The runnable server and grade calculator for Friday's Node.js lecture. Only one
+npm dependency: `dotenv`, so `PORT` is read from `.env` the way the lab asks.
 
 ```
 server/
-├─ server.js          http server: 4 routes, CORS, JSON 404 fallback
-├─ grades.js          reads students.json, writes grades.json
+├─ server.js          http server: /, /time, /data, 3 JSON API routes, JSON 404
+├─ grades.js          reads students.json, averages scores, writes grades.json
+├─ package.json       "start": node server.js · "grades": node grades.js · dotenv
+├─ .env.example       copy to .env (PORT=3000) — the real .env is git-ignored
+├─ .gitignore         node_modules/ and .env
 ├─ data/
-│  ├─ students.json   raw scores
-│  ├─ grades.json     computed output (regenerate with node grades.js)
+│  ├─ students.json   raw scores for 5 students
+│  ├─ grades.json     computed output (regenerate with npm run grades)
 │  └─ projects.json   data the React page reads from GET /api/projects
 └─ README.md
 ```
 
-## Run it
+## Setup and run
 
 ```bash
 cd all/week14/server
-node server.js
-# Week 14 API listening on http://localhost:3000
+npm install                 # installs dotenv from package.json
+cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
+npm start                   # node server.js
+# Week 14 lab listening on http://localhost:3000
 ```
 
-In a second terminal:
+`server.js` loads `import 'dotenv/config'` at the very top, before `process.env.PORT`
+is read. Change the port by editing `.env` (`PORT=8080`) — no code change needed.
+In PowerShell, `$env:PORT=8080; node server.js` also overrides it for one run.
+
+## Routes
+
+| Method | Path | Answer |
+| --- | --- | --- |
+| GET | `/` | `200` text/plain — Welcome to Mahmudjon's Node.js server |
+| GET | `/time` | `200` JSON — `{ "time": "2026-…T…Z" }` current server time |
+| GET | `/data` | `200` JSON — `data/students.json` read with `fs/promises` (bonus) |
+| GET | `/api/students` | `200` JSON — raw scores |
+| GET | `/api/grades` | `200` JSON — averages, letters and class average |
+| GET | `/api/projects` | `200` JSON — portfolio entries for the React client |
+| any | anything else | `404` JSON — `{ "error": "Not found", "path": "/nope" }` |
 
 ```bash
 curl http://localhost:3000/
-curl http://localhost:3000/api/students
-curl http://localhost:3000/api/grades
+curl http://localhost:3000/time
+curl http://localhost:3000/data
 curl http://localhost:3000/api/projects
-curl http://localhost:3000/api/missing     # JSON 404
+curl -i http://localhost:3000/nope     # 404, server keeps running
 ```
 
-Set a different port with `PORT=8080 node server.js` (PowerShell:
-`$env:PORT=8080; node server.js`).
+Status headers are written once per branch (`writeHead` + `end`), so an unknown
+path gets a clean 404 instead of `ERR_HTTP_HEADERS_SENT`.
 
-## Grade calculator
+## Practice challenge — grade calculator CLI
 
 ```bash
-node grades.js
+npm run grades            # node grades.js
 ```
 
-It prints a table and rewrites `data/grades.json`:
-
-| name | scores | average | letter |
-| --- | --- | --- | --- |
-| Mahmudjon Okhunov | 92 / 88 / 95 | 91.7 | A |
-| Asadbek Nosirjonov | 85 / 91 / 79 | 85.0 | B |
-| Sevinch Karimova | 98 / 94 / 97 | 96.3 | A |
-
-Letters: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60.
+It reads `data/students.json`, averages each student's three scores, assigns
+A (90+), B (80+), C (70+), D (60+), F (below 60), prints a `console.table`
+and rewrites `data/grades.json` with the timestamp and class average.
 
 ## How the page uses it
 
-The React page at `../14.2/index.html` tries `GET /api/projects` on mount.
-On GitHub Pages there is no Node process, so the request fails and the page falls
-back to the same JSON bundled into the build — the "source" badge on the page shows
-which path was used. Start this server and the same code reads live data instead.
+The React report at `../14.2/index.html` shows the same routes and calculation
+in the browser. Its homework section sends `GET /api/projects`: on GitHub Pages
+there is no Node process, so the request fails and the page keeps the bundled
+copy of `projects.json` instead of showing an error.

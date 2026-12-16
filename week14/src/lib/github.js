@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFetch } from '../hooks/useFetch.js';
+import { useEffect } from 'react';
 
 /* ================= GitHub REST API, one hook for every screen ================= */
 
@@ -33,26 +34,6 @@ function friendlyError(status) {
   return `GitHub answered with status ${status}. Nothing was changed, so reloading is safe.`;
 }
 
-function readCache(path) {
-  try {
-    const raw = sessionStorage.getItem(CACHE_PREFIX + path);
-    if (!raw) return null;
-    const entry = JSON.parse(raw);
-    if (!entry || Date.now() - entry.time > CACHE_MS) return null;
-    return entry.data;
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(path, data) {
-  try {
-    sessionStorage.setItem(CACHE_PREFIX + path, JSON.stringify({ time: Date.now(), data }));
-  } catch {
-    /* private mode or a full store: the app still works, it just re-fetches */
-  }
-}
-
 export function clearGitHubCache() {
   try {
     Object.keys(sessionStorage)
@@ -66,62 +47,20 @@ export function clearGitHubCache() {
 /**
  * useGitHub(path) → { data, loading, error }
  *
- * The effect depends on [path]. Its cleanup aborts the request, so navigating
- * away or opening another repository cancels the old one instead of racing it.
+ * A thin GitHub wrapper around the generic useFetch(url) hook in
+ * src/hooks/useFetch.js: it prefixes the API origin, adds the GitHub Accept
+ * header, translates status codes into friendly messages and caches answers
+ * for five minutes. The cleanup inside useFetch aborts the request when the
+ * path changes or the screen unmounts.
  */
 export function useGitHub(path) {
-  const [state, setState] = useState(() => {
-    if (!path) return { data: null, loading: false, error: null };
-    const cached = readCache(path);
-    return cached
-      ? { data: cached, loading: false, error: null }
-      : { data: null, loading: true, error: null };
+  return useFetch(path ? API + path : null, {
+    headers: { Accept: 'application/vnd.github+json' },
+    cacheKey: path ? CACHE_PREFIX + path : null,
+    cacheMs: CACHE_MS,
+    describeError: friendlyError,
+    networkError: 'No connection to GitHub. Check your internet and try again.',
   });
-
-  useEffect(() => {
-    if (!path) {
-      setState({ data: null, loading: false, error: null });
-      return undefined;
-    }
-
-    const cached = readCache(path);
-    if (cached) {
-      setState({ data: cached, loading: false, error: null });
-      return undefined;
-    }
-
-    const controller = new AbortController();
-    setState({ data: null, loading: true, error: null });
-
-    fetch(API + path, {
-      signal: controller.signal,
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          const error = new Error(friendlyError(response.status));
-          error.status = response.status;
-          throw error;
-        }
-        return response.json();
-      })
-      .then((data) => {
-        writeCache(path, data);
-        if (!controller.signal.aborted) setState({ data, loading: false, error: null });
-      })
-      .catch((requestError) => {
-        if (requestError.name === 'AbortError') return;
-        const message =
-          requestError.message === 'Failed to fetch'
-            ? 'No connection to GitHub. Check your internet and try again.'
-            : requestError.message;
-        setState({ data: null, loading: false, error: message });
-      });
-
-    return () => controller.abort();
-  }, [path]);
-
-  return state;
 }
 
 /* ================= small helpers used across screens ================= */

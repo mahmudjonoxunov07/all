@@ -105,6 +105,14 @@ export default function RepoDetail({ Crumbs }) {
               <span className="meta-chip">updated {timeAgo(repo.data.pushed_at)}</span>
             </div>
 
+            {Array.isArray(repo.data.topics) && repo.data.topics.length > 0 && (
+              <div className="topics" aria-label="Repository topics">
+                {repo.data.topics.map((topic) => (
+                  <span key={topic}>{topic}</span>
+                ))}
+              </div>
+            )}
+
             <div className="btn-row">
               <a
                 className="btn primary"

@@ -4,6 +4,22 @@
 .container-page { background-color: var(--paper); background-image: linear-gradient(rgba(8,126,104,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(8,126,104,.035) 1px, transparent 1px); background-size: 34px 34px; }
 .container-main { width: min(980px, 86vw); margin: 0 auto 84px; }
 
+/* Keyboard users can bypass the header on every hub page. Hidden until focused. */
+.container-page .skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  transform: translateY(-180%);
+  background: var(--green);
+  color: #fff;
+  font: 700 12px var(--sans);
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+.container-page .skip-link:focus { transform: translateY(0); outline: 3px solid var(--ink); outline-offset: 2px; }
+
 .crumbs { padding-top: 30px; color: var(--muted); font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--coral); }

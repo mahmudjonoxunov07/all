@@ -3,11 +3,15 @@ import Brief from './pages/Brief.jsx';
 import Projects from './pages/Projects.jsx';
 import RepoDetail from './pages/RepoDetail.jsx';
 import About from './pages/About.jsx';
+import Explorer from './pages/Explorer.jsx';
+import Exercises from './pages/Exercises.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 const navItems = [
   { to: '/', label: 'Brief', end: true },
   { to: '/projects', label: 'Projects', end: false },
+  { to: '/explorer', label: 'Explorer', end: false },
+  { to: '/exercises', label: 'Exercises', end: false },
   { to: '/about', label: 'About', end: false },
 ];
 
@@ -95,6 +99,8 @@ export default function App() {
           <Route path="/" element={<Brief Crumbs={Crumbs} />} />
           <Route path="/projects" element={<Projects Crumbs={Crumbs} />} />
           <Route path="/projects/:name" element={<RepoDetail Crumbs={Crumbs} />} />
+          <Route path="/explorer" element={<Explorer Crumbs={Crumbs} />} />
+          <Route path="/exercises" element={<Exercises Crumbs={Crumbs} />} />
           <Route path="/about" element={<About Crumbs={Crumbs} />} />
           <Route path="*" element={<NotFound Crumbs={Crumbs} />} />
         </Routes>

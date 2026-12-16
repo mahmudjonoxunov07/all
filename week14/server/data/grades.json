@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T10:38:58.113Z",
+  "generatedAt": "2026-12-16T17:37:36.702Z",
   "students": [
     {
       "id": 202537229,
@@ -55,18 +55,7 @@
       ],
       "average": 63,
       "letter": "D"
-    },
-    {
-      "id": 202537233,
-      "name": "Malika Yusupova",
-      "scores": [
-        88,
-        83,
-        86
-      ],
-      "average": 85.7,
-      "letter": "B"
     }
   ],
-  "classAverage": 82.7
+  "classAverage": 82.1
 }

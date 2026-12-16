@@ -42,7 +42,7 @@ function App() {
   return (
     <div className="page-shell">
       <header className="site-header">
-        <a className="wordmark" href="../../index.html" aria-label="Coursework home">MO<span>.</span></a>
+        <a className="wordmark" href="../../index.html">MO<span>.</span></a>
         <nav className="site-nav" aria-label="Week 11 navigation">
           <a href="#practice">Practice</a>
         </nav>

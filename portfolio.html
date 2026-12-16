@@ -38,7 +38,7 @@
       <div class="about-content">
         <h2 id="about-title">A little about me</h2>
         <div class="about-copy">
-          <p>I’m learning to build websites with HTML, CSS, and JavaScript. I also like trying out APIs and turning what I learn into small projects.</p>
+          <p>I’m learning to build websites with HTML, CSS, and JavaScript. I also like trying out APIs and turning what I learn into small projects. In Week 14 I wired a React portfolio to the GitHub REST API and built a Node.js server for the other side of those requests.</p>
           <a class="text-link" href="https://github.com/mahmudjonoxunov07" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
@@ -79,7 +79,7 @@
     <section class="weekly-work section-wrap" id="weekly-work" aria-labelledby="weekly-work-title">
       <div class="work-heading">
         <div>
-          <div class="section-label">COURSEWORK · WEEKS 02–13</div>
+          <div class="section-label">COURSEWORK · WEEKS 02–14</div>
           <h2 id="weekly-work-title">Weekly exercises</h2>
         </div>
         <p>Lessons and hands-on practice from my Web Programming course.</p>
@@ -105,8 +105,62 @@
         <a class="weekly-card" href="week12/dist/week12_2.html"><span class="weekly-number">12.02</span><strong>React Effects</strong><span>Fetching, cleanup, and useEffect dependencies</span></a>
         <a class="weekly-card" href="week13/dist/index.html"><span class="weekly-number">13.01</span><strong>React Forms</strong><span>Controlled inputs, validation, and refs</span></a>
         <a class="weekly-card" href="week13/dist/week13_2.html"><span class="weekly-number">13.02</span><strong>React Router Archive</strong><span>Routes, params, nested layouts, and a 404</span></a>
-        <a class="weekly-card" href="week14/14.1/index.html"><span class="weekly-number">14.01</span><strong>GitHub API Portfolio</strong><span>Live repositories, commits, and profile data</span></a>
-        <a class="weekly-card" href="week14/14.2/index.html"><span class="weekly-number">14.02</span><strong>Node.js Server</strong><span>http routes, JSON files, and a calculated grade book</span></a>
+        <a class="weekly-card" href="week14/14.1/index.html"><span class="weekly-number">14.01</span><strong>GitHub API Portfolio</strong><span>GitHub portfolio, Repository Explorer, and exercises 1–4</span></a>
+        <a class="weekly-card" href="week14/14.2/index.html"><span class="weekly-number">14.02</span><strong>Node.js Server</strong><span>Node.js lab server, dotenv, and the grade calculator CLI</span></a>
+      </div>
+    </section>
+
+    <section class="node-work section-wrap" id="node-work" aria-labelledby="node-work-title">
+      <div class="work-heading">
+        <div>
+          <div class="section-label">BACKEND · WEEK 14</div>
+          <h2 id="node-work-title">Node.js on the server</h2>
+        </div>
+        <p>JavaScript outside the browser — an http server, files and JSON.</p>
+      </div>
+
+      <div class="node-layout">
+        <div class="node-terminal">
+          <div class="node-term-bar" aria-hidden="true"><span></span><span></span><span></span><b>week14/server</b></div>
+          <pre tabindex="0"><code>$ npm start
+
+Week 14 lab listening on http://localhost:3000
+  GET /              Welcome (text)
+  GET /time          current server time (JSON)
+  GET /data          students.json read with fs (JSON)
+  GET /api/projects  portfolio entries
+
+$ curl -i http://localhost:3000/time
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+{ "time": "2026-12-17T09:00:00.000Z" }
+
+$ npm run grades
+┌─────────┬──────────────────────┬────────────────┬─────────┬────────┐
+│ (index) │ name                 │ scores         │ average │ letter │
+├─────────┼──────────────────────┼────────────────┼─────────┼────────┤
+│ 0       │ 'Mahmudjon Okhunov'  │ '92 / 88 / 95' │ 91.7    │ 'A'    │
+│ 1       │ 'Asadbek Nosirjonov' │ '85 / 91 / 79' │ 85.0    │ 'B'    │
+...
+Class average: 82.1 — written to data/grades.json</code></pre>
+        </div>
+
+        <div class="node-cards">
+          <article class="node-card">
+            <span class="node-tag">node:http + dotenv</span>
+            <h3>Lab server</h3>
+            <p><code>GET /</code> Welcome, <code>/time</code>, the bonus <code>/data</code> read with <code>fs</code>, JSON API routes and a JSON 404. The port is read from <code>.env</code> via <code>dotenv</code> and started with <code>npm start</code>.</p>
+          </article>
+          <article class="node-card">
+            <span class="node-tag">fs/promises + JSON</span>
+            <h3>Grade calculator CLI</h3>
+            <p><code>grades.js</code> reads <code>students.json</code>, averages three scores, assigns A–F, writes <code>grades.json</code> and prints a <code>console.table</code>. <code>node_modules</code> and <code>.env</code> stay out of git.</p>
+          </article>
+          <div class="node-links">
+            <a class="node-link" href="week14/14.2/index.html">Open the Node.js lab →</a>
+            <a class="text-link" href="week14/14.2/index.html#server">See the server files</a>
+          </div>
+        </div>
       </div>
     </section>
 

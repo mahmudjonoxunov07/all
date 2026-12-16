@@ -183,6 +183,73 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .weekly-card { transition: none; }
 }
 
-/* Week 13 — React widget section (mounted from week13/dist/assets) */
+/* Week 13 – React widget section (mounted from week13/dist/assets) */
 .skills-live { padding: 45px 0; border-top: 1px solid var(--line); }
 .skills-live .work-heading { margin-bottom: 22px; }
+
+/* Week 14 – Node.js on the server */
+.node-work { padding: 45px 0; border-top: 1px solid var(--line); }
+.node-work .work-heading { margin-bottom: 22px; }
+.node-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 24px;
+  align-items: start;
+}
+.node-terminal {
+  min-width: 0;
+  border: 1px solid #1f2a37;
+  background: #0f141b;
+  color: #d8e2d3;
+}
+.node-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #1f2a37;
+  background: #161d27;
+}
+.node-term-bar span { width: 8px; height: 8px; border-radius: 50%; background: #3a4658; }
+.node-term-bar span:first-child { background: #f2707f; }
+.node-term-bar span:nth-child(2) { background: #f2b544; }
+.node-term-bar span:nth-child(3) { background: #7ee0b0; }
+.node-term-bar b {
+  margin-left: 8px;
+  color: #a7b0bf;
+  font: 600 11px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.node-terminal pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  font: 12px/1.7 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  tab-size: 2;
+}
+.node-cards { display: grid; gap: 12px; }
+.node-card { padding: 16px 18px; border: 1px solid var(--line); }
+.node-tag {
+  color: var(--accent);
+  font: 700 11px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.node-card h3 { margin: 6px 0; font-size: 17px; }
+.node-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.node-card code { color: var(--accent); font: 600 12px ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.node-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 2px; }
+.node-link {
+  display: inline-flex;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.node-link:hover { background: var(--accent); color: #fff; }
+@media (max-width: 760px) {
+  .node-layout { grid-template-columns: 1fr; }
+}

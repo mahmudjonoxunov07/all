@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Mahmudjon is a Computer Engineering student at Gachon University learning and building for the web.">
-  <title>Mahmudjon — Computer Engineering Student</title>
-  <link rel="stylesheet" href="portfolio.css">
+  <title>Mahmudjon - Computer Engineering Student</title>
+  <link rel="preload" as="image" href="assets/optimized/portrait.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="portfolio.min.css?v=2">
+  <script src="assets/optimized/lazy-widget.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -29,7 +31,10 @@
         <a class="scroll-link" href="#weekly-work">Explore my weekly exercises</a>
       </div>
       <figure class="portrait">
-        <img src="https://plain-apac-prod-public.komododecks.com/202611/13/mRuGLwg9rxZfRUUekJd6/image.jpg" alt="Portrait of Mahmudjon">
+        <picture>
+          <source type="image/webp" srcset="assets/optimized/portrait.webp">
+          <img src="https://plain-apac-prod-public.komododecks.com/202611/13/mRuGLwg9rxZfRUUekJd6/image.jpg" alt="Portrait of Mahmudjon" width="640" height="704" decoding="async" fetchpriority="high">
+        </picture>
       </figure>
     </section>
 
@@ -55,7 +60,10 @@
 
       <div class="project-grid">
         <article class="project-card project-book">
-          <img class="project-image" src="https://plain-apac-prod-public.komododecks.com/202611/14/ITQBHlC8hCP1m5ym8gfG/image.png" alt="Screenshot of the Book Finder project" width="2050" height="1396" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="assets/optimized/book-finder.webp">
+            <img class="project-image" src="https://plain-apac-prod-public.komododecks.com/202611/14/ITQBHlC8hCP1m5ym8gfG/image.png" alt="Screenshot of the Book Finder project" width="860" height="350" loading="lazy" decoding="async">
+          </picture>
           <div class="project-info">
             <div class="project-title-line"><h3>Book Finder</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
             <p>Search for books and see matching titles, authors, and publication details.</p>
@@ -65,7 +73,10 @@
         </article>
 
         <article class="project-card project-api">
-          <img class="project-image" src="https://plain-apac-prod-public.komododecks.com/202611/14/swNUZtmaRnBREH98m1Gr/image.png" alt="Screenshot of the API Playground project" width="2140" height="940" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="assets/optimized/api-playground.webp">
+            <img class="project-image" src="https://plain-apac-prod-public.komododecks.com/202611/14/swNUZtmaRnBREH98m1Gr/image.png" alt="Screenshot of the API Playground project" width="860" height="350" loading="lazy" decoding="async">
+          </picture>
           <div class="project-info">
             <div class="project-title-line"><h3>API Playground</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
             <p>Six demos for fetching data from public APIs and displaying the results.</p>
@@ -97,7 +108,7 @@
         <a class="weekly-card" href="week7/index.html"><span class="weekly-number">07.01</span><strong>Book Finder</strong><span>Search Open Library and render dynamic results</span></a>
         <a class="weekly-card" href="week8/index.html"><span class="weekly-number">08.01</span><strong>Form Studio</strong><span>Input design, validation, and helpful feedback</span></a>
         <a class="weekly-card" href="week9/index.html"><span class="weekly-number">09.01</span><strong>Access for Everyone</strong><span>Keyboard access, image descriptions, and forms</span></a>
-        <a class="weekly-card" href="week9_2/index.html"><span class="weekly-number">09.02</span><strong>Accessibility Audit</strong><span>Lighthouse findings and inclusive design fixes</span></a>
+        <a class="weekly-card" href="week9_2/index.html"><span class="weekly-number">09.02</span><strong>Performance &amp; Accessibility Audit</strong><span>Lighthouse performance 70→98 and accessibility 84→100</span></a>
         <a class="weekly-card" href="week10/index.html"><span class="weekly-number">10.01</span><strong>Git &amp; GitHub</strong><span>Version control, collaboration, and deployment</span></a>
         <a class="weekly-card" href="week11/index.html"><span class="weekly-number">11.01</span><strong>React Components &amp; Props</strong><span>Reusable components, lists, and conditional rendering</span></a>
         <a class="weekly-card" href="week11/dist/week11_2.html"><span class="weekly-number">11.02</span><strong>React State &amp; Events</strong><span>Interactive state, inputs, and event handling</span></a>
@@ -182,7 +193,5 @@ Class average: 82.1 — written to data/grades.json</code></pre>
     <a href="index.html">Coursework</a>
   </footer>
 
-  <link rel="stylesheet" href="week13/dist/assets/portfolio-widget.css?v=1">
-  <script type="module" src="week13/dist/assets/portfolio-widget.js?v=1"></script>
 </body>
 </html>

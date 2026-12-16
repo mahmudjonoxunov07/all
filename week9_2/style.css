@@ -108,7 +108,30 @@ a:focus-visible, summary:focus-visible {
 .footer a { color: var(--audit-green); text-decoration: none; }
 .footer a:hover { color: var(--audit-lime); text-decoration: underline; }
 
+/* Performance section */
+.perf-summary { max-width: 850px; margin: 0 0 20px; color: #bdc9c0; font-size: 11px; }
+.perf-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.perf-shot { margin: 0; overflow: hidden; border: 1px solid var(--audit-line); background: var(--audit-panel); }
+.perf-shot img { display: block; width: 100%; height: auto; }
+.perf-shot figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--audit-line); color: var(--audit-muted); font: 9px var(--audit-mono); }
+.perf-shot figcaption span { color: var(--audit-green); letter-spacing: .1em; text-transform: uppercase; }
+.perf-shot:last-child figcaption span { color: var(--audit-lime); }
+.perf-reports { margin: 10px 0 0; color: var(--audit-muted); font: 8px var(--audit-mono); }
+.perf-reports a { color: var(--audit-green); }
+.perf-subhead { margin: 32px 0 0; padding-bottom: 10px; font: 600 20px/1.3 var(--audit-serif); }
+.perf-list { border-top: 1px solid var(--audit-line); }
+.perf-item { padding: 18px 0; border-bottom: 1px solid var(--audit-line); }
+.perf-tag { display: inline-block; padding: 3px 6px; border: 1px solid var(--audit-line); color: var(--audit-green); font: 7px var(--audit-mono); letter-spacing: .1em; }
+.perf-item h4 { margin: 8px 0 0; font-size: 12px; font-weight: 700; }
+.perf-item p { max-width: 760px; margin: 6px 0 0; color: #bdc9c0; font-size: 10px; }
+.perf-item code { padding: 2px 4px; background: #1d2c25; color: var(--audit-lime); font: .9em var(--audit-mono); }
+.perf-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.perf-metrics span { padding: 5px 8px; border: 1px solid var(--audit-line); background: rgba(17,30,27,.66); color: var(--audit-muted); font: 8px var(--audit-mono); }
+.perf-metrics strong { color: var(--audit-ink); font-weight: 600; }
+.findings-section, .method-card { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
 @media (max-width: 700px) {
+  .perf-shots { grid-template-columns: 1fr; }
   .report-shell { width: min(100% - 34px, 560px); }
   .topbar { min-height: 60px; gap: 8px; }
   .wordmark { font-size: 8px; }

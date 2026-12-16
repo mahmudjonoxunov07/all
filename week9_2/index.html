@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A desktop Google Chrome Lighthouse accessibility audit of Mahmudjon's coursework website, improving its score from 84 to 100.">
+  <meta name="description" content="Week 9.2 Lighthouse audit: performance optimization (70 to 98) and accessibility fixes (84 to 100) on Mahmudjon's portfolio and coursework site.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1514">
-  <title>Week 9.02 · Accessibility Audit | Mahmudjon</title>
+  <title>Week 9.02 · Performance &amp; Accessibility Audit | Mahmudjon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.min.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to report</a>
@@ -33,44 +35,102 @@
         <div class="overview-heading">
           <div>
             <p class="eyebrow">WEEK 09 — PART 02</p>
-            <h1>Accessibility audit</h1>
+            <h1>Performance &amp; accessibility audit</h1>
           </div>
-          <p>Small fixes. Better access.</p>
+          <p>Faster loads. Better access.</p>
         </div>
         <div class="stat-grid">
           <article class="stat">
-            <span class="stat-icon stat-icon-green" aria-hidden="true">−</span>
-            <strong>12</strong>
-            <span>issues resolved</span>
+            <span class="stat-icon stat-icon-green" aria-hidden="true">↑</span>
+            <strong>70→98</strong>
+            <span>Lighthouse performance</span>
           </article>
           <article class="stat">
-            <span class="stat-icon stat-icon-violet" aria-hidden="true">⌕</span>
-            <strong>+16</strong>
-            <span>score improvement</span>
+            <span class="stat-icon stat-icon-violet" aria-hidden="true">↓</span>
+            <strong>2.0 MB</strong>
+            <span>image weight removed</span>
           </article>
           <article class="stat">
-            <span class="stat-icon stat-icon-amber" aria-hidden="true">⌘</span>
-            <strong>0</strong>
-            <span>remaining issues</span>
+            <span class="stat-icon stat-icon-amber" aria-hidden="true">0</span>
+            <strong>0 ms</strong>
+            <span>blocking time after fixes</span>
           </article>
           <article class="stat">
             <span class="stat-icon stat-icon-blue" aria-hidden="true">✓</span>
             <strong>100</strong>
-            <span>final score · Excellent</span>
+            <span>accessibility · Excellent</span>
           </article>
         </div>
       </section>
 
       <nav class="report-nav" aria-label="Report sections">
-        <a href="#results">Results</a>
-        <a href="#findings">What changed</a>
+        <a href="#performance">Performance</a>
+        <a href="#results">Accessibility</a>
         <a href="#method">Method</a>
       </nav>
+
+      <section class="report-section performance-section" id="performance" aria-labelledby="performance-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 — PERFORMANCE</p>
+            <h2 id="performance-title">70 → 98 after three fixes.</h2>
+          </div>
+          <p class="section-aside">Google Chrome Lighthouse · Performance · portfolio.html</p>
+        </div>
+
+        <p class="perf-summary">I ran Lighthouse on my personal portfolio before optimizing the three images that made up almost all of the page weight, giving the portrait image a preload and priority hint, and loading the Week 13 React widget only when it scrolls near the viewport. The Performance score rose from 70 to 98, Largest Contentful Paint fell from 2.7 s to 2.0 s, and Total Blocking Time dropped from 1,430 ms to 0 ms.</p>
+
+        <div class="perf-shots">
+          <figure class="perf-shot">
+            <img src="evidence/lighthouse-perf-before.jpg" alt="Lighthouse Performance report before optimization: score 70, Largest Contentful Paint 2.7 s, Total Blocking Time 1,430 ms" width="1500" height="1050" loading="lazy" decoding="async">
+            <figcaption><span>Before</span> Performance 70</figcaption>
+          </figure>
+          <figure class="perf-shot">
+            <img src="evidence/lighthouse-perf-after.jpg" alt="Lighthouse Performance report after optimization: score 98, Largest Contentful Paint 2.0 s, Total Blocking Time 0 ms" width="1500" height="1050" loading="lazy" decoding="async">
+            <figcaption><span>After</span> Performance 98</figcaption>
+          </figure>
+        </div>
+        <p class="perf-reports">Full Lighthouse reports: <a href="evidence/lighthouse-before.report.html">before</a> <span aria-hidden="true">·</span> <a href="evidence/lighthouse-after.report.html">after</a></p>
+
+        <h3 class="perf-subhead">What I changed</h3>
+        <div class="perf-list">
+          <article class="perf-item">
+            <span class="perf-tag">IMAGES</span>
+            <h4>Serve WebP at the displayed size</h4>
+            <p>The project screenshots were 2050 px and 2140 px wide PNGs shown in 140 px-tall cards, and the portrait was a 994 × 1280 JPEG shown at 300 × 330. I resized each one to its actual display size, converted it to WebP and wrapped it in <code>&lt;picture&gt;</code> with the original as a fallback.</p>
+            <div class="perf-metrics">
+              <span>Book Finder <strong>1.80 MB → 28 KB</strong></span>
+              <span>API Playground <strong>166 KB → 13 KB</strong></span>
+              <span>Portrait <strong>181 KB → 82 KB</strong></span>
+            </div>
+          </article>
+
+          <article class="perf-item">
+            <span class="perf-tag">LCP</span>
+            <h4>Prioritize the above-the-fold image</h4>
+            <p>The portrait is the Largest Contentful Paint element. I moved it to the same origin, preloaded it in <code>&lt;head&gt;</code> with <code>type="image/webp"</code> and added <code>fetchpriority="high"</code>, <code>decoding="async"</code> and explicit <code>width</code> and <code>height</code> to prevent layout shift.</p>
+            <div class="perf-metrics">
+              <span>Largest Contentful Paint <strong>2.7 s → 2.0 s</strong></span>
+              <span>Cumulative Layout Shift <strong>0</strong></span>
+            </div>
+          </article>
+
+          <article class="perf-item">
+            <span class="perf-tag">JAVASCRIPT</span>
+            <h4>Defer the React widget until it is needed</h4>
+            <p>The Week 13 React widget loaded about 220 KB of JavaScript on every page view even though it sits below the fold. A small deferred script now waits until the widget is within 400 px of the viewport and only then adds its stylesheet and dynamically imports its module.</p>
+            <div class="perf-metrics">
+              <span>Total Blocking Time <strong>1,430 ms → 0 ms</strong></span>
+              <span>Initial React bundle <strong>221 KB deferred</strong></span>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section class="report-section results-section" id="results" aria-labelledby="results-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 — RESULTS</p>
+            <p class="eyebrow">02 — ACCESSIBILITY RESULTS</p>
               <h2 id="results-title">The before-and-after</h2>
           </div>
             <p class="section-aside">Google Chrome Lighthouse · Desktop · Accessibility</p>
@@ -98,15 +158,18 @@
           </article>
         </div>
         <figure class="audit-evidence">
-            <img src="https://plain-apac-prod-public.komododecks.com/202611/14/tJVt78KfKMSbasBkCyFz/image.jpg" alt="Chrome Lighthouse desktop accessibility results: the score improved from 84 to 100, and all four audited categories changed from issues to passed." width="1280" height="595" loading="lazy" decoding="async">
-            <figcaption>Lighthouse results before and after the fixes.</figcaption>
+            <picture>
+              <source type="image/webp" srcset="evidence/lighthouse-a11y.webp">
+              <img src="evidence/lighthouse-a11y.jpg" alt="Chrome Lighthouse desktop accessibility results: the score improved from 84 to 100, and all four audited categories changed from issues to passed." width="1280" height="595" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Lighthouse results before and after the accessibility fixes.</figcaption>
         </figure>
       </section>
 
       <section class="report-section findings-section" id="findings" aria-labelledby="findings-title">
         <div class="section-heading">
           <div>
-              <p class="eyebrow">02 — THE FIXES</p>
+              <p class="eyebrow">03 — ACCESSIBILITY FIXES</p>
               <h2 id="findings-title">Four checks now pass.</h2>
           </div>
             <p class="section-aside">All 12 issues from the first audit were resolved.</p>
@@ -148,9 +211,9 @@
       <section class="method-card" id="method" aria-labelledby="method-title">
         <div class="method-mark" aria-hidden="true">↗</div>
         <div>
-          <p class="eyebrow">03 — METHOD</p>
-          <h2 id="method-title">Checked with Lighthouse.</h2>
-          <p>I audited <a href="https://mahmudjonoxunov07.github.io/all/">https://mahmudjonoxunov07.github.io/all/</a> using Google Chrome DevTools in Desktop mode, with the Accessibility category selected. The score increased from 84/100 to 100/100 after fixing the 12 reported issues; the four listed checks all passed on the follow-up audit.</p>
+          <p class="eyebrow">04 — METHOD</p>
+          <h2 id="method-title">Measured, fixed, measured again.</h2>
+          <p>I audited my personal portfolio page with Lighthouse Performance before and after the changes (70 → 98) and audited <a href="https://mahmudjonoxunov07.github.io/all/">https://mahmudjonoxunov07.github.io/all/</a> with the Accessibility category selected (84 → 100 after fixing the 12 reported issues). This page uses the same optimizations: the audit image is served locally as WebP, the stylesheet is minified, and below-the-fold sections use <code>content-visibility: auto</code>.</p>
         </div>
         <div class="method-stamp"><span>TOOLS</span><strong>Chrome<br>DevTools</strong></div>
       </section>
